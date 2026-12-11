@@ -1,0 +1,27 @@
+# Configuration du site (https://zensical.org). Garder minimal : le contenu doit rester du Markdown GitHub standard.
+# Ne pas déclarer markdown_extensions : on garde les défauts, et scripts/valider.py refuse la syntaxe non GFM courante.
+
+[project]
+site_name = "Data Note — connaissance sur la donnée de santé"
+site_description = "Fiches sur les variables de santé : sens, sources, circuits, qualité et pièges."
+site_url = "https://chu-brest.github.io/data-note/"
+repo_url = "https://github.com/CHU-Brest/data-note"
+repo_name = "CHU-Brest/data-note"
+edit_uri = "edit/main/docs/"
+docs_dir = "docs"
+copyright = "Contenu sous licence CC BY-SA 4.0"
+
+[project.theme]
+language = "fr"
+custom_dir = "overrides"
+features = [
+  "content.action.edit",
+  "content.footnote.tooltips",
+  "navigation.indexes",
+  "navigation.sections",
+  "navigation.top",
+  "search.highlight",
+]
+
+# Alertes GitHub (> [!NOTE], > [!TIP], > [!WARNING])
+[project.plugins.callouts]

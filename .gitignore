@@ -1,0 +1,16 @@
+# Index générés par scripts/generer_index.py (non versionnés)
+docs/concepts/index.md
+docs/variables/index.md
+docs/sources/index.md
+docs/circuits/index.md
+docs/domaines/
+
+# Site construit par Zensical
+site/
+
+# Python
+__pycache__/
+.pytest_cache/
+
+# Réglages locaux d'Obsidian
+.obsidian/

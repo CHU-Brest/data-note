@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fiche circuit",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "circuit"
+    },
+    "titre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statut": {
+      "enum": [
+        "brouillon",
+        "relu",
+        "valide"
+      ]
+    },
+    "auteurs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9-]+$"
+      }
+    },
+    "relecteur": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z0-9-]+$"
+    },
+    "date_relecture": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "concepts": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "pattern": "^concepts/[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "type",
+    "titre",
+    "statut",
+    "auteurs",
+    "relecteur",
+    "date_relecture",
+    "concepts"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "statut": {
+            "const": "brouillon"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "relecteur": {
+            "type": "null"
+          },
+          "date_relecture": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "relecteur": {
+            "type": "string"
+          },
+          "date_relecture": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

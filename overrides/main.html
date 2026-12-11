@@ -1,0 +1,34 @@
+{#- Affiche en tête de chaque fiche les métadonnées de son frontmatter (statut, relecture, portée, liens). -#}
+{% extends "base.html" %}
+{% block content %}
+{% set m = page.meta %}
+{% if m and m.type and m.statut %}
+{% set statuts = {"brouillon": "Brouillon (non relu)", "relu": "Relu", "valide": "Validé"} %}
+<div class="admonition {{ 'warning' if m.statut == 'brouillon' else 'success' }}">
+  <p class="admonition-title">Fiche {{ m.type }} — {{ statuts[m.statut] }}</p>
+  <ul>
+    <li>Auteurs : {{ m.auteurs | join(", ") }}</li>
+    <li>Relecture : {% if m.relecteur %}{{ m.relecteur }}, le {{ m.date_relecture }}{% else %}aucune{% endif %}</li>
+    {% if m.portee is defined %}
+    <li>Portée : {{ m.portee or "à compléter" }}{% if m.etablissement %} ({{ m.etablissement }}){% endif %}</li>
+    {% endif %}
+    {% if m.disponibilite is defined %}
+    <li>Disponibilité :
+      {% if m.disponibilite %}{{ m.disponibilite.debut or "?" }} – {{ "en cours" if m.disponibilite.fin == "en_cours" else (m.disponibilite.fin or "?") }}{% else %}à compléter{% endif %}
+    </li>
+    {% endif %}
+    {% if m.source %}
+    <li>Source : <a href="{{ base_url }}/{{ m.source }}/">{{ m.source }}</a></li>
+    {% endif %}
+    {% for cle, libelle in [("concepts", "Concepts"), ("concepts_lies", "Concepts liés")] %}
+    {% if m[cle] %}
+    <li>{{ libelle }} :
+      {% for ref in m[cle] %}<a href="{{ base_url }}/{{ ref }}/">{{ ref }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+    </li>
+    {% endif %}
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{{ super() }}
+{% endblock %}

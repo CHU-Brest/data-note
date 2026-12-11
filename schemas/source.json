@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fiche source",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "source"
+    },
+    "titre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statut": {
+      "enum": [
+        "brouillon",
+        "relu",
+        "valide"
+      ]
+    },
+    "auteurs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9-]+$"
+      }
+    },
+    "relecteur": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z0-9-]+$"
+    },
+    "date_relecture": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "producteur": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "portee": {
+      "enum": [
+        "national",
+        "local",
+        null
+      ]
+    },
+    "etablissement": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "acces": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "frequence_maj": {
+      "enum": [
+        "quotidienne",
+        "hebdomadaire",
+        "mensuelle",
+        "annuelle",
+        "continue",
+        null
+      ]
+    },
+    "delai_disponibilite": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "disponibilite": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "debut": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fin": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "const": "en_cours"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "debut",
+        "fin"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "titre",
+    "statut",
+    "auteurs",
+    "relecteur",
+    "date_relecture",
+    "producteur",
+    "portee",
+    "etablissement",
+    "acces",
+    "frequence_maj",
+    "delai_disponibilite",
+    "disponibilite"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "statut": {
+            "const": "brouillon"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "relecteur": {
+            "type": "null"
+          },
+          "date_relecture": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "relecteur": {
+            "type": "string"
+          },
+          "date_relecture": {
+            "type": "string"
+          },
+          "producteur": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "portee": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "acces": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "frequence_maj": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "delai_disponibilite": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "disponibilite": {
+            "type": "object",
+            "properties": {
+              "debut": {
+                "type": "integer"
+              },
+              "fin": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "const": "en_cours"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "portee": {
+            "const": "local"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "etablissement": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "etablissement": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fiche concept",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "concept"
+    },
+    "titre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statut": {
+      "enum": [
+        "brouillon",
+        "relu",
+        "valide"
+      ]
+    },
+    "auteurs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9-]+$"
+      }
+    },
+    "relecteur": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z0-9-]+$"
+    },
+    "date_relecture": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "domaines": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "uniqueItems": true,
+      "items": {
+        "oneOf": [
+          {
+            "const": "deces",
+            "title": "Décès"
+          }
+        ]
+      }
+    },
+    "unite": {
+      "enum": [
+        "individu",
+        "sejour",
+        "evenement",
+        "acte",
+        null
+      ]
+    },
+    "definition": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "concepts_lies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^concepts/[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "type",
+    "titre",
+    "statut",
+    "auteurs",
+    "relecteur",
+    "date_relecture",
+    "domaines",
+    "unite",
+    "definition",
+    "concepts_lies"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "statut": {
+            "const": "brouillon"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "relecteur": {
+            "type": "null"
+          },
+          "date_relecture": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "relecteur": {
+            "type": "string"
+          },
+          "date_relecture": {
+            "type": "string"
+          },
+          "domaines": {
+            "type": "array",
+            "minItems": 1
+          },
+          "unite": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "definition": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
