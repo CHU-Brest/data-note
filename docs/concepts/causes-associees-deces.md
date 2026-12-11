@@ -29,9 +29,7 @@ Le parcours du certificat jusqu'au CépiDc et au SNDS est décrit dans le [circu
 
 ## Sources disponibles
 
-| Variable | Source | Portée | Granularité | Délai | Exhaustivité | Disponibilité |
-|---|---|---|---|---|---|---|
-| [Causes de décès mentionnées sur le certificat (causes médicales de décès, SNDS)](../variables/cepidc-snds/causes-mentionnees.md) | Causes médicales de décès du CépiDc (via le SNDS) | national | plusieurs lignes par décès dans `KI_ECD_R`, une par triplet `DCD_IDT_ENC` + `CER_LIG_NUM` + `ECD_CAU_RNG`[^3] | 19 à 26 mois après la fin de l'année de décès pour les décès de 2021 à 2024 (décès de 2024 : septembre 2026)[^4] | décès survenus en France, métropole et DOM[^3] ; aucune cause connue quand le CépiDc n'a pas reçu le volet médical (`R99` « Pas de certificat », 11 493 décès en 2024)[^6] ; aucune variable ne signale la cause initiale[^7] | 2006 – en cours[^3] |
+Aucune variable du CHU de Brest n'est encore documentée pour ce concept : à compléter.
 
 ## Pièges
 

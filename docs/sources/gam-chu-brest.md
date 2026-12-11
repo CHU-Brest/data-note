@@ -6,8 +6,6 @@ auteurs: [basilefuchs]
 relecteur: null
 date_relecture: null
 producteur: null
-portee: local
-etablissement: chu-brest
 acces: null
 frequence_maj: null
 delai_disponibilite: null
@@ -19,9 +17,6 @@ disponibilite: null
 > À compléter : producteur, acces, frequence_maj, delai_disponibilite, disponibilite
 
 ## Description
-
-> [!NOTE]
-> Spécifique au CHU de Brest.
 
 La gestion administrative des malades (GAM) du CHU de Brest porte, pour le décès, deux informations : la sortie administrative « décès » et le statut vital du patient, ce dernier étant mis à jour par un retour externe issu de l'INSEE[^1].
 
@@ -38,7 +33,7 @@ Hors spécificité locale, le PMSI MCO s'appuie sur l'enregistrement administrat
 
 ## Repérer un décès
 
-Le décès enregistré dans la GAM est décrit dans la fiche [Enregistrement du décès dans la GAM](../variables/gam-chu-brest/deces.md). Au niveau national, un décès survenu au cours d'un séjour MCO se repère par le [mode de sortie du séjour MCO](../variables/pmsi-mco-snds/mode-sortie.md) du [PMSI MCO (via le SNDS)](pmsi-mco-snds.md), dont le code 9 signifie que le patient est décédé dans l'unité médicale[^2], et un décès survenu hors de l'hôpital par le [Fichier des personnes décédées (INSEE)](insee-fichier-deces.md), établi par l'INSEE à partir des informations reçues des communes et qui inclut les décès survenus à l'étranger[^3].
+Le décès enregistré dans la GAM est décrit dans la fiche [Enregistrement du décès dans la GAM](../variables/gam-chu-brest/deces.md). Au niveau national, un décès survenu au cours d'un séjour MCO se repère par le mode de sortie du séjour dans le PMSI MCO, dont le code 9 signifie que le patient est décédé dans l'unité médicale[^2], et un décès survenu hors de l'hôpital par le fichier des personnes décédées de l'INSEE, établi par l'INSEE à partir des informations reçues des communes et qui inclut les décès survenus à l'étranger[^3].
 
 ## Tables
 

@@ -10,8 +10,6 @@ source: sources/eds-chu-brest
 table: null
 nom: null
 type_donnee: null
-portee: local
-etablissement: chu-brest
 disponibilite: null
 ---
 # Statut vital du patient dans l'EDS
@@ -21,13 +19,10 @@ disponibilite: null
 
 ## Description
 
-> [!NOTE]
-> Spécifique au CHU de Brest.
-
 Statut vital des patients de l'[EDS du CHU de Brest](../../sources/eds-chu-brest.md), calculé comme l'union de deux sources[^1] :
 
 - les décès hospitaliers enregistrés dans la GAM : voir [Enregistrement du décès dans la GAM](../gam-chu-brest/deces.md) ;
-- les décès hors établissement retrouvés par appariement au [Fichier des personnes décédées (INSEE)](../../sources/insee-fichier-deces.md).
+- les décès hors établissement retrouvés par appariement au fichier des personnes décédées de l'INSEE.
 
 Un patient est donc classé décédé dès qu'une des deux sources signale son décès. La table, la colonne et l'existence d'une date de décès ou d'une origine du décès associées restent à documenter.
 
@@ -38,9 +33,6 @@ Un patient est donc classé décédé dès qu'une des deux sources signale son d
 ## Alimentation
 
 ### Au CHU de Brest
-
-> [!NOTE]
-> Spécifique au CHU de Brest.
 
 1. **Décès hospitaliers** : flux interne depuis la GAM[^1].
 2. **Décès hors établissement** : appariement au fichier INSEE des personnes décédées[^1]. La méthode (variables utilisées, appariement exact ou approché, traitement des homonymes), la fréquence et la version du fichier utilisée (fichiers de l'INSEE ou rediffusion) restent à documenter. Lors de cette réintégration du fichier open data, l'EDS respecte les oppositions à la rediffusion : les décès inscrits au fichier des oppositions ne sont pas repris[^5].

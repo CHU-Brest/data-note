@@ -7,13 +7,9 @@ import argparse
 import sys
 from pathlib import Path
 
-from commun import MODELES, MOTIF_HANDLE, MOTIF_NOM, NOM_RESERVE, RACINE_DEFAUT, TYPES, FicheIllisible, lire
+from commun import MODELES, MOTIF_HANDLE, MOTIF_NOM, NOM_RESERVE, RACINE_DEFAUT, TYPES
 
 DOSSIERS = {type_fiche: dossier for dossier, type_fiche in TYPES.items()}
-
-
-def yaml_ou_null(valeur):
-    return "null" if valeur is None else valeur
 
 
 def creer(racine, type_fiche, nom, auteur, source=None):
@@ -27,18 +23,12 @@ def creer(racine, type_fiche, nom, auteur, source=None):
     if type_fiche == "variable":
         if not source:
             raise ValueError("--source est obligatoire pour une variable")
+        if not MOTIF_NOM.match(source):
+            raise ValueError(f"source « {source} » invalide : nom de fichier de la source, sans dossier ni extension")
         fiche_source = racine / "sources" / f"{source}.md"
         if not fiche_source.is_file():
             raise ValueError(f"source inexistante : {fiche_source.relative_to(racine)}")
-        try:
-            fm_source, _ = lire(fiche_source)
-        except FicheIllisible as erreur:
-            raise ValueError(f"source illisible : {erreur}")
-        valeurs |= {
-            "source": source,
-            "portee": yaml_ou_null(fm_source.get("portee")),
-            "etablissement": yaml_ou_null(fm_source.get("etablissement")),
-        }
+        valeurs["source"] = source
         chemin = racine / "variables" / source / f"{nom}.md"
     else:
         chemin = racine / DOSSIERS[type_fiche] / f"{nom}.md"
@@ -59,7 +49,7 @@ def main():
     parser.add_argument("type", choices=sorted(DOSSIERS))
     parser.add_argument("nom", help="identifiant de la fiche, ex. date-deces")
     parser.add_argument("--auteur", required=True, help="votre handle GitHub (ou celui de l'humain qui mandate l'agent)")
-    parser.add_argument("--source", help="pour une variable : nom de fichier de sa source, ex. insee-fichier-deces")
+    parser.add_argument("--source", help="pour une variable : nom de fichier de sa source, ex. eds-chu-brest")
     parser.add_argument("--racine", type=Path, default=RACINE_DEFAUT, help="dossier de contenu (défaut : docs)")
     args = parser.parse_args()
     try:

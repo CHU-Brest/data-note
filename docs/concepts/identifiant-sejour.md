@@ -38,13 +38,10 @@ Les autres champs du PMSI ont leur propre identifiant de séjour dans le SNDS : 
 
 ## Sources disponibles
 
-| Variable | Source | Portée | Granularité | Délai | Exhaustivité | Disponibilité |
-|---|---|---|---|---|---|---|
-| [Identifiant du séjour MCO](../variables/pmsi-mco-snds/identifiant-sejour.md) | PMSI MCO (via le SNDS) | national | séjour MCO : `ETA_NUM` + `RSA_NUM`, pour une année donnée[^2] | base annuelle N autour de l'été N+1[^5] | séjours MCO terminés dans l'année[^4] | 2006 – en cours[^6] |
-| Identifiant du séjour SMR, `RHA_NUM` | PMSI SMR, ex-SSR (via le SNDS) | national | séjour SMR : `ETA_NUM` + `RHA_NUM`[^4] ; `RHA_NUM` change d'une année sur l'autre pour un même séjour[^7] | à compléter | à compléter | à compléter |
-| Identifiant du séjour HAD, `RHAD_NUM` | PMSI HAD (via le SNDS) | national | séjour HAD : `ETA_NUM_EPMSI` + `RHAD_NUM` ; `RHAD_NUM` change d'une année sur l'autre pour un même séjour[^8] | à compléter | à compléter | à compléter |
-| Identifiant du séjour en psychiatrie, `RIP_NUM` | RIM-P (via le SNDS) | national | séjour : `ETA_NUM_EPMSI` + `RIP_NUM` ; `RIP_NUM` change d'une année sur l'autre pour un même séjour[^9] | à compléter | à compléter | à compléter |
-| Identifiant de séjour de la GAM | GAM du CHU de Brest | local | à compléter | à compléter | à compléter | à compléter |
+| Variable | Source | Granularité | Délai | Exhaustivité | Disponibilité |
+|---|---|---|---|---|---|
+| Identifiant de séjour de la GAM | GAM du CHU de Brest | à compléter | à compléter | à compléter | à compléter |
+| Numéro administratif de séjour (NAS) et numéro de RSS[^1] | PMSI MCO du CHU de Brest | à compléter | à compléter | à compléter | à compléter |
 
 ## Pièges
 
@@ -61,20 +58,12 @@ Les autres champs du PMSI ont leur propre identifiant de séjour dans le SNDS : 
 
 ### Au CHU de Brest
 
-> [!NOTE]
-> Spécifique au CHU de Brest.
-
 À compléter : identifiant de séjour de la [GAM du CHU de Brest](../sources/gam-chu-brest.md) et son lien avec le NAS et le numéro de RSS du PMSI ; identifiant de séjour de l'[EDS du CHU de Brest](../sources/eds-chu-brest.md).
 
 [^1]: Guide méthodologique de production des informations relatives à l'activité médicale et à sa facturation en médecine, chirurgie, obstétrique et odontologie, 2026 (version publiée au BO), ATIH. <https://www.atih.sante.fr/sites/default/files/content/documents/Guide%20m%C3%A9thodo%20MCO_2026_BO_170426.pdf> (consulté le 2026-12-11).
 [^2]: Schéma relationnel du SNDS, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/snds/formation_snds/comprendre_snds/initiation/schema_relationnel_snds.html> (consulté le 2026-12-11).
 [^3]: L'Essentiel du SNDS, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/snds/formation_snds/comprendre_snds/essentiel_snds.html> (consulté le 2026-12-11).
 [^4]: Concepts de fonctionnement des PMSI, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/snds/fiches/concepts_pmsi.html> (consulté le 2026-12-11).
-[^5]: Réaliser une étude sur des données en vie réelle, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/snds/formation_snds/comprendre_snds/initiation/etude_vie_reelle.html> (consulté le 2026-12-11).
-[^6]: Schéma formel du SNDS, table T_MCOaaB, Health Data Hub. <https://gitlab.com/healthdatahub/applications-du-hdh/schema-snds/-/blob/master/schemas/PMSI%20MCO/T_MCOaaB.json> (consulté le 2026-12-11).
-[^7]: Requête type dans le PMSI-SSR, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/snds/fiches/pmsi_ssr.html> (consulté le 2026-12-11).
-[^8]: Requête type dans le PMSI-HAD, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/snds/fiches/pmsi_had.html> (consulté le 2026-12-11).
-[^9]: Requête type dans le PMSI-PSY, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/snds/fiches/pmsi_psy.html> (consulté le 2026-12-11).
 [^10]: Activité en double dans les fichiers PMSI, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/snds/fiches/activite_en_double.html> (consulté le 2026-12-11).
 [^11]: Annexes, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/snds/formation_snds/comprendre_snds/initiation/annexes.html> (consulté le 2026-12-11).
 [^12]: SNIIRAM/SNDS : PMSI, mise en ligne des données du PMSI infra-annuelles 2026, communiqué du 18 août 2026, Cnam. <https://gitlab.com/healthdatahub/applications-du-hdh/documentation-snds/-/raw/master/snds/files/CNAM_NEW/pmsi/10.SNIIRAM-SNDS-PMSI_infra_annuel_2026-Com18082026.pdf> (consulté le 2026-12-11).

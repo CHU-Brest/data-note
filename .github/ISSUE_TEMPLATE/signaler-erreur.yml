@@ -7,7 +7,7 @@ body:
     id: fiche
     attributes:
       label: Fiche concernée
-      placeholder: variables/insee-fichier-deces/date-deces
+      placeholder: variables/eds-chu-brest/statut-vital
     validations:
       required: true
   - type: textarea

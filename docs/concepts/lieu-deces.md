@@ -24,10 +24,7 @@ Le parcours de l'information, de la mairie à l'INSEE et au CépiDc, est décrit
 
 ## Sources disponibles
 
-| Variable | Source | Portée | Granularité | Délai | Exhaustivité | Disponibilité |
-|---|---|---|---|---|---|---|
-| [Lieu de décès (fichier INSEE des personnes décédées)](../variables/insee-fichier-deces/lieu-deces.md) | Fichier des personnes décédées (INSEE) | national | une ligne par décès enregistré[^4] ; code COG de 5 caractères, commune ou pays[^5][^3] | diffusion le mois suivant l'enregistrement par l'INSEE[^4] | non garantie par l'INSEE ; décès à l'étranger inclus[^4] | 1970 – en cours[^4] |
-| [Commune de décès (causes médicales de décès, SNDS)](../variables/cepidc-snds/lieu-deces.md) | Causes médicales de décès du CépiDc (via le SNDS) | national | une ligne par décès ; commune = `DCD_DPT_COD` + `DCD_COM_COD`, 3 + 3 caractères, codification SNDS[^6] | 19 à 26 mois après la fin de l'année de décès pour les décès de 2021 à 2024 (décès de 2024 : septembre 2026)[^7] | décès survenus en France, métropole et DOM, seulement[^6] : pas de pays de décès ; commune restituée selon le profil d'accès[^8] | 2006 – en cours[^6] |
+Aucune variable du CHU de Brest n'est encore documentée pour ce concept : à compléter.
 
 ## Pièges
 
@@ -51,6 +48,6 @@ Le parcours de l'information, de la mairie à l'INSEE et au CépiDc, est décrit
 [^7]: Calendrier de publication, CépiDc (Inserm). <https://www.cepidc.inserm.fr/donnees-et-publications/calendrier-de-publication> (consulté le 2026-12-11).
 [^8]: Causes médicales de décès : liste des profils d'accès et des identifiants potentiels, 14 novembre 2023, Cnam. <https://gitlab.com/healthdatahub/applications-du-hdh/documentation-snds/-/raw/master/snds/files/CNAM_NEW/formations/profils_d_acces/Causes_M%C3%A9dicales_de_d%C3%A9c%C3%A8s_liste_profils_et_identifiants_potentiels-14novembre2023.pdf> (consulté le 2026-12-11).
 [^9]: Schéma formel du SNDS, table de valeurs DS_LIE_V, Health Data Hub. <https://gitlab.com/healthdatahub/applications-du-hdh/schema-snds/-/blob/master/nomenclatures/ORAVAL/DS_LIE_V.csv> (consulté le 2026-12-11).
-[^10]: Fichier des décès, année 2025, INSEE. <https://www.insee.fr/fr/statistiques/fichier/4190491/Deces_2025.zip> (consulté le 2026-12-11 ; décompte des lignes réalisé pour la fiche variable).
+[^10]: Fichier des décès, année 2025, INSEE. <https://www.insee.fr/fr/statistiques/fichier/4190491/Deces_2025.zip> (consulté le 2026-12-11 ; décompte des lignes du fichier).
 [^11]: KI_CCI_R, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/tables/ki_cci_r/> (consulté le 2026-12-11).
 [^12]: Schéma formel du SNDS, table KI_CCI_R, Health Data Hub. <https://gitlab.com/healthdatahub/applications-du-hdh/schema-snds/-/blob/master/schemas/Causes%20de%20d%C3%A9c%C3%A8s/KI_CCI_R.json> (consulté le 2026-12-11).

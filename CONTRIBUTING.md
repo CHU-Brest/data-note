@@ -17,26 +17,28 @@ Le repo est public : configurez git pour utiliser votre adresse e-mail **noreply
 | Type | Dossier | Rôle |
 |---|---|---|
 | concept | `docs/concepts/` | le sens métier, une information par unité d'analyse (ex. date de décès) |
-| variable | `docs/variables/<source>/` | la réalisation d'un concept dans une source (ex. date de décès du fichier INSEE) |
-| source | `docs/sources/` | une base telle qu'exposée par un canal d'accès (ex. PMSI MCO via le SNDS) |
+| variable | `docs/variables/<source>/` | la réalisation d'un concept dans une source (ex. statut vital dans l'EDS) |
+| source | `docs/sources/` | un système d'information du CHU de Brest (ex. GAM, EDS) |
 | circuit | `docs/circuits/` | le parcours de l'information, en diagramme Mermaid |
 
-L'identifiant d'une fiche est son chemin sans extension : `variables/insee-fichier-deces/date-deces`. C'est sous cette forme qu'on la référence dans un frontmatter.
+L'identifiant d'une fiche est son chemin sans extension : `variables/eds-chu-brest/statut-vital`. C'est sous cette forme qu'on la référence dans un frontmatter.
+
+Périmètre : chaque source est un système d'information du CHU de Brest. Les bases nationales (PMSI national, SNDS, fichier INSEE…) n'ont pas de fiche ; elles sont citées dans le texte, avec une note, quand elles expliquent une donnée du CHU.
 
 Le lien entre un concept et ses variables est écrit **une seule fois**, dans le champ `concepts` de la variable. En retour, le concept liste chaque variable dans son tableau `## Sources disponibles`. Le lien entre un concept et un circuit est écrit dans le champ `concepts` du circuit.
 
 ## 3. Créer la fiche
 
 ```bash
-python scripts/nouvelle_fiche.py concept date-deces --auteur votre-handle
-python scripts/nouvelle_fiche.py source insee-fichier-deces --auteur votre-handle
-python scripts/nouvelle_fiche.py variable date-deces --source insee-fichier-deces --auteur votre-handle
+python scripts/nouvelle_fiche.py concept statut-vital --auteur votre-handle
+python scripts/nouvelle_fiche.py source eds-chu-brest --auteur votre-handle
+python scripts/nouvelle_fiche.py variable statut-vital --source eds-chu-brest --auteur votre-handle
 python scripts/nouvelle_fiche.py circuit deces --auteur votre-handle
 ```
 
 - Le nom : minuscules sans accent, mots séparés par des tirets. `index` est réservé.
 - `--auteur` : votre handle GitHub, sans `@`. Un agent indique le handle de l'humain qui l'a mandaté.
-- Pour une variable, la source doit déjà exister ; sa portée est recopiée.
+- Pour une variable, la source doit déjà exister.
 
 La fiche est créée en `brouillon`, avec un titre provisoire (le nom), des champs à `null` et des consignes en commentaire.
 
@@ -53,7 +55,7 @@ La fiche est créée en `brouillon`, avec un titre provisoire (le nom), des cham
   ```
 
   Retirez l'alerte quand plus rien n'est inconnu.
-- `null` a un sens normal dans trois cas : `relecteur` et `date_relecture` avant relecture, et `etablissement` quand la portée est nationale.
+- `null` a un sens normal dans un seul cas : `relecteur` et `date_relecture` avant relecture. De même, `concepts_lies: []` signifie qu'aucun concept n'est lié.
 - `disponibilite` : années civiles entières, bornes incluses ; `fin: en_cours` si la source est toujours alimentée.
 - Le détail des champs autorisés est dans [`schemas/`](https://github.com/CHU-Brest/data-note/tree/main/schemas).
 
@@ -61,14 +63,7 @@ La fiche est créée en `brouillon`, avec un titre provisoire (le nom), des cham
 
 - Gardez les sections obligatoires du modèle, dans l'ordre, avec leur libellé exact. Vous pouvez ajouter d'autres sections `##`.
 - Dans le tableau `## Sources disponibles` d'un concept, chaque variable a une ligne avec un lien relatif vers sa fiche. Une source pas encore documentée peut figurer sans lien. Une cellule inconnue vaut « à compléter ».
-- Un passage propre au CHU de Brest commence par :
-
-  ```text
-  > [!NOTE]
-  > Spécifique au CHU de Brest.
-  ```
-
-  Dans un circuit, les étapes propres au CHU vont dans un sous-graphe Mermaid nommé « CHU de Brest ».
+- Dans un concept ou un circuit qui décrit aussi le contexte national, ce qui est propre au CHU va sous un titre « Au CHU de Brest » ; dans un diagramme de circuit, dans un sous-graphe Mermaid nommé « CHU de Brest ».
 
 **Format** : Markdown GitHub uniquement.
 
@@ -109,7 +104,7 @@ concepts/date-deces.md : definition : règle 1 : valeur requise : null (inconnu)
 | 4 | références du frontmatter existantes |
 | 5 | liens du corps vers des fiches existantes, sans ancre |
 | 6 | tableau « Sources disponibles » cohérent avec les variables |
-| 7 | relecteur différent des auteurs ; portée d'une variable = celle de sa source |
+| 7 | relecteur différent des auteurs |
 | 8 | pas de syntaxe MkDocs, pas de bloc de code autre que mermaid |
 | 9 | chaque note de bas de page contient une date |
 | 10 | aucune adresse e-mail |

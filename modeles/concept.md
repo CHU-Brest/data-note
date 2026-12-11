@@ -23,8 +23,8 @@ concepts_lies: []
 
 <!-- Une ligne par variable qui réalise ce concept (lien relatif vers sa fiche). Une source pas encore documentée peut être citée sans lien. Cellule inconnue : « à compléter ». -->
 
-| Variable | Source | Portée | Granularité | Délai | Exhaustivité | Disponibilité |
-|---|---|---|---|---|---|---|
+| Variable | Source | Granularité | Délai | Exhaustivité | Disponibilité |
+|---|---|---|---|---|---|
 
 ## Pièges
 

@@ -10,21 +10,14 @@ from pathlib import Path
 from commun import RACINE_DEFAUT, FicheIllisible, fiches, identifiant, libelles_domaines, lire
 
 TITRES = {"concepts": "Concepts", "variables": "Variables", "sources": "Sources", "circuits": "Circuits"}
-AVEC_PORTEE = {"variables", "sources"}
 
 
 def lien(chemin, depuis):
     return chemin.relative_to(depuis).as_posix()
 
 
-def ligne(fm, cible, avec_portee):
-    cellules = [f"[{fm.get('titre')}]({cible})", fm.get("statut") or ""]
-    if avec_portee:
-        portee = fm.get("portee") or "à compléter"
-        if fm.get("etablissement"):
-            portee += f" ({fm['etablissement']})"
-        cellules.append(portee)
-    return "| " + " | ".join(cellules) + " |"
+def ligne(fm, cible):
+    return f"| [{fm.get('titre')}]({cible}) | {fm.get('statut') or ''} |"
 
 
 def page(titre, entetes, lignes):
@@ -45,16 +38,14 @@ def generer(racine):
 
     ecrits = []
     for dossier, titre in TITRES.items():
-        avec_portee = dossier in AVEC_PORTEE
-        entetes = ["Fiche", "Statut"] + (["Portée"] if avec_portee else [])
         lignes = [
-            ligne(fm, lien(chemin, racine / dossier), avec_portee)
+            ligne(fm, lien(chemin, racine / dossier))
             for ident, chemin, fm in lues
             if ident.split("/")[0] == dossier
         ]
         cible = racine / dossier / "index.md"
         cible.parent.mkdir(parents=True, exist_ok=True)
-        cible.write_text(page(titre, entetes, lignes), encoding="utf-8")
+        cible.write_text(page(titre, ["Fiche", "Statut"], lignes), encoding="utf-8")
         ecrits.append(cible)
 
     dossier_domaines = racine / "domaines"
@@ -62,7 +53,7 @@ def generer(racine):
         ancien.unlink()
     for domaine, libelle in libelles_domaines().items():
         lignes = [
-            ligne(fm, "../" + lien(chemin, racine), False)
+            ligne(fm, "../" + lien(chemin, racine))
             for ident, chemin, fm in lues
             if ident.startswith("concepts/") and domaine in (fm.get("domaines") or [])
         ]

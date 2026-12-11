@@ -1,4 +1,4 @@
-{#- Affiche en tête de chaque fiche les métadonnées de son frontmatter (statut, relecture, portée, liens). -#}
+{#- Affiche en tête de chaque fiche les métadonnées de son frontmatter (statut, relecture, liens). -#}
 {% extends "base.html" %}
 {% block content %}
 {% set m = page.meta %}
@@ -9,9 +9,6 @@
   <ul>
     <li>Auteurs : {{ m.auteurs | join(", ") }}</li>
     <li>Relecture : {% if m.relecteur %}{{ m.relecteur }}, le {{ m.date_relecture }}{% else %}aucune{% endif %}</li>
-    {% if m.portee is defined %}
-    <li>Portée : {{ m.portee or "à compléter" }}{% if m.etablissement %} ({{ m.etablissement }}){% endif %}</li>
-    {% endif %}
     {% if m.disponibilite is defined %}
     <li>Disponibilité :
       {% if m.disponibilite %}{{ m.disponibilite.debut or "?" }} – {{ "en cours" if m.disponibilite.fin == "en_cours" else (m.disponibilite.fin or "?") }}{% else %}à compléter{% endif %}

@@ -18,10 +18,10 @@ Un concept[^1].
 
 ## Sources disponibles
 
-| Variable | Source | Portée | Granularité | Délai | Exhaustivité | Disponibilité |
-|---|---|---|---|---|---|---|
-| [Variable A](../variables/source-nationale/variable-a.md) | Source nationale | national | individu | un mois | à compléter | 2010- |
-| Source non documentée | Autre | national | à compléter | à compléter | à compléter | à compléter |
+| Variable | Source | Granularité | Délai | Exhaustivité | Disponibilité |
+|---|---|---|---|---|---|
+| [Variable A](../variables/source-a/variable-a.md) | Source A | individu | un mois | à compléter | 2010- |
+| Source non documentée | Autre | à compléter | à compléter | à compléter | à compléter |
 
 ## Pièges
 

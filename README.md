@@ -1,6 +1,6 @@
-# Data Note — connaissance sur la donnée de santé
+# Data Note — connaissance sur les données de santé du CHU de Brest
 
-Recueil public de connaissance sur la donnée de santé, structurée dans un premier temps. L'unité de base est la **variable** : pour chacune, ce qu'elle signifie, d'où elle vient, comment elle est alimentée, avec quel délai et quels pièges. Chaque affirmation est sourcée, chaque fiche porte un statut de relecture.
+Recueil public de connaissance sur les données de santé du CHU de Brest, structurées dans un premier temps. L'unité de base est la **variable** : pour chacune, ce qu'elle signifie, d'où elle vient, comment elle est alimentée, avec quel délai et quels pièges. Chaque affirmation est sourcée, chaque fiche porte un statut de relecture.
 
 Les fiches sont des fichiers Markdown lisibles partout : sur GitHub, dans Obsidian, sur le site, et par un agent LLM.
 
@@ -13,11 +13,13 @@ Les fiches sont des fichiers Markdown lisibles partout : sur GitHub, dans Obsidi
 | Type de fiche | Dossier | Exemple |
 |---|---|---|
 | concept | [`docs/concepts/`](docs/concepts/) | date de décès |
-| variable | [`docs/variables/<source>/`](docs/variables/) | date de décès du fichier INSEE |
-| source | [`docs/sources/`](docs/sources/) | fichier INSEE des personnes décédées |
+| variable | [`docs/variables/<source>/`](docs/variables/) | statut vital dans l'EDS |
+| source | [`docs/sources/`](docs/sources/) | EDS du CHU de Brest |
 | circuit | [`docs/circuits/`](docs/circuits/) | circuit de l'information sur le décès |
 
 Chaque fiche commence par un frontmatter YAML validé par un schéma ([`schemas/`](schemas/)), suivi de sections fixes selon son type. Le premier domaine documenté est le **décès**.
+
+Périmètre : chaque source est un système d'information du CHU de Brest. Les bases nationales (PMSI national, SNDS, fichier INSEE…) n'ont pas de fiche ; elles sont citées dans le texte, avec une note, quand elles expliquent une donnée du CHU.
 
 Outillage (Python ≥ 3.11) :
 

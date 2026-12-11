@@ -10,8 +10,6 @@ source: sources/{{source}}
 table: null
 nom: null
 type_donnee: null
-portee: {{portee}}
-etablissement: {{etablissement}}
 disponibilite: null
 ---
 # {{titre}}

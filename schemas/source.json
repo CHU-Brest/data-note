@@ -46,20 +46,6 @@
       ],
       "minLength": 1
     },
-    "portee": {
-      "enum": [
-        "national",
-        "local",
-        null
-      ]
-    },
-    "etablissement": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-    },
     "acces": {
       "type": [
         "string",
@@ -125,8 +111,6 @@
     "relecteur",
     "date_relecture",
     "producteur",
-    "portee",
-    "etablissement",
     "acces",
     "frequence_maj",
     "delai_disponibilite",
@@ -165,11 +149,6 @@
               "type": "null"
             }
           },
-          "portee": {
-            "not": {
-              "type": "null"
-            }
-          },
           "acces": {
             "not": {
               "type": "null"
@@ -202,29 +181,6 @@
                 ]
               }
             }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "portee": {
-            "const": "local"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "etablissement": {
-            "type": "string"
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "etablissement": {
-            "type": "null"
           }
         }
       }
