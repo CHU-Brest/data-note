@@ -1,0 +1,40 @@
+name: Proposer une information
+description: Ajouter ou compléter une connaissance sur une variable, un concept, une source ou un circuit.
+title: "[Information] "
+labels: ["information"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci ! Une information sans source ne peut pas être intégrée. Ne mettez jamais de donnée patient, d'identifiant, de nom de serveur ni d'adresse e-mail.
+  - type: input
+    id: fiche
+    attributes:
+      label: Fiche concernée
+      description: Chemin de la fiche (ex. concepts/date-deces), ou « nouvelle » suivi du nom proposé.
+      placeholder: concepts/date-deces
+    validations:
+      required: true
+  - type: textarea
+    id: affirmation
+    attributes:
+      label: Information
+      description: L'information à ajouter, rédigée comme elle pourrait figurer dans la fiche.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: URL de la source primaire (texte officiel, documentation ATIH, INSEE, SNDS…), ou, pour un savoir local non publié, l'équipe qui l'a communiqué et la date (AAAA-MM-JJ).
+    validations:
+      required: true
+  - type: dropdown
+    id: portee
+    attributes:
+      label: Portée
+      options:
+        - nationale
+        - locale (CHU de Brest)
+    validations:
+      required: true
