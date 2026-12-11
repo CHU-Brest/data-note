@@ -6,8 +6,6 @@ auteurs: [basilefuchs]
 relecteur: null
 date_relecture: null
 producteur: null
-portee: local
-etablissement: chu-brest
 acces: null
 frequence_maj: null
 delai_disponibilite: null
@@ -20,13 +18,10 @@ disponibilite: null
 
 ## Description
 
-> [!NOTE]
-> Spécifique au CHU de Brest.
-
 L'entrepôt de données de santé (EDS) du CHU de Brest reconstitue le statut vital de ses patients à partir de deux origines[^1] :
 
 - les **décès hospitaliers**, issus de la [GAM du CHU de Brest](gam-chu-brest.md) par un flux interne ;
-- les **décès hors établissement**, repérés par appariement au [Fichier des personnes décédées (INSEE)](insee-fichier-deces.md), diffusé en open data. Lors de cette réintégration, l'EDS respecte les oppositions à la rediffusion : les décès inscrits au fichier des oppositions ne sont pas repris[^3].
+- les **décès hors établissement**, repérés par appariement au fichier des personnes décédées de l'INSEE, diffusé en open data. Lors de cette réintégration, l'EDS respecte les oppositions à la rediffusion : les décès inscrits au fichier des oppositions ne sont pas repris[^3].
 
 Le statut vital de l'EDS est l'union de ces deux sources[^1] : voir [Statut vital du patient dans l'EDS](../variables/eds-chu-brest/statut-vital.md). Le circuit complet est décrit dans la fiche [Circuit de l'information sur le décès](../circuits/deces.md).
 

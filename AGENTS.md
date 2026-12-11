@@ -1,6 +1,6 @@
 # Instructions pour les agents
 
-Repo public de connaissance sur la donnée de santé. L'unité de base est la **variable**. Le parcours complet de contribution est dans [CONTRIBUTING.md](CONTRIBUTING.md) : suivez-le, c'est le même que pour les humains.
+Repo public de connaissance sur les données de santé du CHU de Brest. L'unité de base est la **variable**. Chaque source est un système d'information du CHU ; une base nationale (PMSI national, SNDS, fichier INSEE…) n'a pas de fiche et n'apparaît que citée dans le texte. Le parcours complet de contribution est dans [CONTRIBUTING.md](CONTRIBUTING.md) : suivez-le, c'est le même que pour les humains.
 
 ## Carte
 
@@ -8,7 +8,7 @@ Repo public de connaissance sur la donnée de santé. L'unité de base est la **
 |---|---|
 | `docs/concepts/` | fiches concept (sens métier) |
 | `docs/variables/<source>/` | fiches variable (réalisation d'un concept dans une source) |
-| `docs/sources/` | fiches source (base + canal d'accès) |
+| `docs/sources/` | fiches source (système d'information du CHU) |
 | `docs/circuits/` | fiches circuit (diagramme Mermaid) |
 | `docs/index.md` | page d'accueil du site (écrite à la main) |
 | `schemas/` | JSON Schema de chaque type : source de vérité des champs |
@@ -20,7 +20,7 @@ Repo public de connaissance sur la donnée de santé. L'unité de base est la **
 ## Lire
 
 - Variables d'un concept : les fiches de `docs/variables/` dont le champ `concepts` contient l'identifiant du concept (ex. `concepts/date-deces`), ou le tableau `## Sources disponibles` du concept.
-- `null` ou `[]` = inconnu, à compléter (sauf `relecteur`/`date_relecture` avant relecture et `etablissement` pour une portée nationale). Ne le traitez jamais comme une valeur.
+- `null` ou `[]` = inconnu, à compléter (sauf `relecteur`/`date_relecture` avant relecture). Ne le traitez jamais comme une valeur.
 - `disponibilite` : années civiles, bornes incluses, `fin: en_cours` = toujours alimentée.
 - Le statut dit le niveau de confiance : `brouillon` < `relu` < `valide`.
 

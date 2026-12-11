@@ -31,7 +31,7 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]
 MARQUEURS_NON_GFM = ("!!!", "???", "===")
 ALERTE = "> À compléter :"
 # champs dont la valeur null ne signifie pas « inconnu »
-NULL_NORMAL = {"relecteur", "date_relecture", "etablissement"}
+NULL_NORMAL = {"relecteur", "date_relecture"}
 # champs pour lesquels une liste vide est une valeur normale
 VIDE_NORMAL = {"concepts_lies"}
 
@@ -115,7 +115,7 @@ def message_schema(e):
     if v == "not" or (v == "type" and valeur is None):
         return "valeur requise : null (inconnu) n'est permis que dans une fiche en brouillon"
     if v == "type" and attendu == "null":
-        return "doit valoir null (pas de relecteur en brouillon ; pas d'établissement si la portée n'est pas locale)"
+        return "doit valoir null (pas de relecteur en brouillon)"
     if v == "type":
         return f"type attendu : {attendu}, reçu : {valeur!r}"
     if v == "minItems":
@@ -238,16 +238,11 @@ def valider(racine):
             if isinstance(ref, str) and not (racine / f"{ref}.md").is_file():
                 rapport.erreur(chemin, ref, 4, "référence vers une fiche inexistante")
 
-        # Règle 7 : relecteur indépendant, portée identique à la source
+        # Règle 7 : relecteur indépendant
         relecteur = fm.get("relecteur")
         auteurs = fm.get("auteurs") if isinstance(fm.get("auteurs"), list) else []
         if isinstance(relecteur, str) and relecteur.lower() in {str(a).lower() for a in auteurs}:
             rapport.erreur(chemin, "relecteur", 7, "le relecteur ne peut pas être un des auteurs")
-        if fm["type"] == "variable" and isinstance(fm.get("source"), str) and fm["source"] in lues:
-            source = lues[fm["source"]][1]
-            for cle in ("portee", "etablissement"):
-                if fm.get(cle) != source.get(cle):
-                    rapport.erreur(chemin, cle, 7, f"doit être égal à celui de {fm['source']} ({source.get(cle)})")
 
     # Règle 6 : tableau « Sources disponibles », dans les deux sens
     for ident, (chemin, fm, corps) in lues.items():

@@ -24,10 +24,7 @@ Le parcours de l'information, de la mairie à l'INSEE et au CépiDc, est décrit
 
 ## Sources disponibles
 
-| Variable | Source | Portée | Granularité | Délai | Exhaustivité | Disponibilité |
-|---|---|---|---|---|---|---|
-| [Lieu de décès (fichier INSEE des personnes décédées)](../variables/insee-fichier-deces/lieu-deces.md) | Fichier des personnes décédées (INSEE) | national | une ligne par décès enregistré[^4] ; code COG de 5 caractères, commune ou pays[^5][^3] | diffusion le mois suivant l'enregistrement par l'INSEE[^4] | non garantie par l'INSEE ; décès à l'étranger inclus[^4] | 1970 – en cours[^4] |
-| [Commune de décès (causes médicales de décès, SNDS)](../variables/cepidc-snds/lieu-deces.md) | Causes médicales de décès du CépiDc (via le SNDS) | national | une ligne par décès ; commune = `DCD_DPT_COD` + `DCD_COM_COD`, 3 + 3 caractères, codification SNDS[^6] | 19 à 26 mois après la fin de l'année de décès pour les décès de 2021 à 2024 (décès de 2024 : septembre 2026)[^7] | décès survenus en France, métropole et DOM, seulement[^6] : pas de pays de décès ; commune restituée selon le profil d'accès[^8] | 2006 – en cours[^6] |
+Aucune variable du CHU de Brest n'est encore documentée pour ce concept : à compléter.
 
 ## Pièges
 

@@ -1,19 +1,17 @@
 ---
 type: source
-titre: Source nationale
+titre: Source A
 statut: relu
 auteurs: [auteur-a]
 relecteur: relecteur-b
 date_relecture: 2026-12-11
-producteur: Producteur national
-portee: national
-etablissement: null
+producteur: Producteur A
 acces: Open data
 frequence_maj: mensuelle
 delai_disponibilite: Un mois
 disponibilite: {debut: 1970, fin: en_cours}
 ---
-# Source nationale
+# Source A
 
 ## Description
 

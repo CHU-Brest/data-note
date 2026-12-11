@@ -26,13 +26,10 @@ Le parcours de l'information, du constat du décès jusqu'à ces bases, est déc
 
 ## Sources disponibles
 
-| Variable | Source | Portée | Granularité | Délai | Exhaustivité | Disponibilité |
-|---|---|---|---|---|---|---|
-| [Date de sortie du séjour MCO](../variables/pmsi-mco-snds/date-sortie.md) | PMSI MCO (via le SNDS) | national | séjour MCO ; date au jour `EXE_SOI_DTF` dans `T_MCOaaC`[^4], mois et année seulement dans `T_MCOaaB`[^5] | base annuelle N autour de l'été N+1[^6] | date de décès seulement pour les séjours MCO terminés par un décès (`SOR_MOD` = 9)[^2] | 2009 – en cours au jour ; mois et année seulement de 2006 à 2008[^7] |
-| [Date de décès (fichier INSEE des personnes décédées)](../variables/insee-fichier-deces/date-deces.md) | Fichier des personnes décédées (INSEE) | national | une ligne par décès enregistré, date `AAAAMMJJ`, parties inconnues à `00`[^1] | diffusion le mois suivant l'enregistrement par l'INSEE ; un décès peut être enregistré un ou plusieurs mois après sa survenue[^8] | non garantie par l'INSEE (omissions ou erreurs possibles) ; décès à l'étranger inclus[^8] | 1970 – en cours[^8] |
-| [Date de décès (causes médicales de décès, SNDS)](../variables/cepidc-snds/date-deces.md) | Causes médicales de décès du CépiDc (via le SNDS) | national | une ligne par décès dans `KI_CCI_R`, date complète `BEN_DCD_DTE`[^9] | 19 à 26 mois après la fin de l'année de décès pour les décès de 2021 à 2024 (décès de 2024 : septembre 2026)[^10] | décès survenus en France, métropole et DOM[^9], y compris ceux dont le volet médical n'a pas été reçu[^9][^11] ; pas les décès à l'étranger[^12] | 2006 – en cours[^9] |
-| [Enregistrement du décès dans la GAM](../variables/gam-chu-brest/deces.md) | GAM du CHU de Brest | local | séjour pour la sortie administrative « décès », patient pour le statut vital[^13] ; tables et colonnes à compléter | à compléter | sortie « décès » : décès survenus au CHU[^13] ; date des décès hors CHU à compléter | à compléter |
-| Référentiel des bénéficiaires du SNDS (hors pilote) | SNDS, table `IR_BEN_R` | national | bénéficiaire (clé `BEN_NIR_PSA` + `BEN_RNG_GEM`) ; `BEN_DCD_DTE` au jour, `BEN_DCD_AME` année et mois[^14] | mise à jour quotidienne pour les consommants, mensuelle pour les non-consommants[^14] ; délai entre le décès et la mise à jour à compléter | selon le régime ; non alimentée par le PMSI[^2] ; forcée au 1er janvier 1600 quand le régime ne la transmet pas[^9] | à compléter |
+| Variable | Source | Granularité | Délai | Exhaustivité | Disponibilité |
+|---|---|---|---|---|---|
+| [Enregistrement du décès dans la GAM](../variables/gam-chu-brest/deces.md) | GAM du CHU de Brest | séjour pour la sortie administrative « décès », patient pour le statut vital[^13] ; tables et colonnes à compléter | à compléter | sortie « décès » : décès survenus au CHU[^13] ; date des décès hors CHU à compléter | à compléter |
+| Date de sortie des RUM et RSS terminés par un décès (mode de sortie 9)[^13] | PMSI MCO du CHU de Brest | à compléter | à compléter | à compléter | à compléter |
 
 ## Pièges
 
@@ -51,9 +48,6 @@ Le parcours de l'information, du constat du décès jusqu'à ces bases, est déc
 
 ### Au CHU de Brest
 
-> [!NOTE]
-> Spécifique au CHU de Brest.
-
 La GAM porte la sortie administrative « décès » et un statut vital mis à jour par un retour externe issu de l'INSEE[^13]. La date associée à chacune, et le fait que la date de sortie administrative suive ou non la règle du PMSI (date de sortie = date du décès), restent à documenter : voir [Enregistrement du décès dans la GAM](../variables/gam-chu-brest/deces.md).
 
 [^1]: Dessin d'enregistrement des fichiers de décès, règle R6, INSEE. <https://www.insee.fr/fr/statistiques/fichier/4190491/dessin_fichier_deces.pdf> (consulté le 2026-12-11).
@@ -61,12 +55,9 @@ La GAM porte la sortie administrative « décès » et un statut vital mis à jo
 [^3]: Guide méthodologique de production des informations relatives à l'activité médicale et à sa facturation en médecine, chirurgie, obstétrique et odontologie, 2026 (version publiée au BO), ATIH. <https://www.atih.sante.fr/sites/default/files/content/documents/Guide%20m%C3%A9thodo%20MCO_2026_BO_170426.pdf> (consulté le 2026-12-11).
 [^4]: T_MCOaaC, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/tables/t_mcoaac/> (consulté le 2026-12-11).
 [^5]: T_MCOaaB, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/tables/t_mcoaab/> (consulté le 2026-12-11).
-[^6]: Réaliser une étude sur des données en vie réelle, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/snds/formation_snds/comprendre_snds/initiation/etude_vie_reelle.html> (consulté le 2026-12-11).
 [^7]: Schéma formel du SNDS, table T_MCOaaC, Health Data Hub. <https://gitlab.com/healthdatahub/applications-du-hdh/schema-snds/-/blob/master/schemas/PMSI%20MCO/T_MCOaaC.json> (consulté le 2026-12-11).
 [^8]: Fichiers des personnes décédées depuis 1970, INSEE. <https://www.insee.fr/fr/information/4190491> (consulté le 2026-12-11).
 [^9]: Documentation à l'attention des utilisateurs concernant l'intégration des causes médicales de décès dans le Système national des données de santé, version 8, communication du 8 septembre 2026, Cnam et CépiDc (Inserm). <https://gitlab.com/healthdatahub/applications-du-hdh/documentation-snds/-/raw/master/snds/files/CNAM_NEW/autres_composantes_snds/causes_medicales_de_deces/05.Documentation_utilisateurs_causes_de_d%C3%A9c%C3%A8s_dans_SNDS_V8_20260908.pdf> (consulté le 2026-12-11).
 [^10]: Calendrier de publication, CépiDc (Inserm). <https://www.cepidc.inserm.fr/donnees-et-publications/calendrier-de-publication> (consulté le 2026-12-11).
-[^11]: Traitements, CépiDc (Inserm). <https://www.cepidc.inserm.fr/production-des-causes-de-deces/traitements> (consulté le 2026-12-11).
 [^12]: KI_CCI_R, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/tables/ki_cci_r/> (consulté le 2026-12-11).
 [^13]: Schéma « Circuit de l'information décès à l'hôpital », CHU de Brest, communication du 2026-12-11.
-[^14]: IR_BEN_R, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/tables/ir_ben_r/> (consulté le 2026-12-11).

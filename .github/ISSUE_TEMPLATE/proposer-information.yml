@@ -1,5 +1,5 @@
 name: Proposer une information
-description: Ajouter ou compléter une connaissance sur une variable, un concept, une source ou un circuit.
+description: Ajouter ou compléter une connaissance sur une donnée du CHU de Brest (variable, concept, source ou circuit).
 title: "[Information] "
 labels: ["information"]
 body:
@@ -27,14 +27,5 @@ body:
     attributes:
       label: Source
       description: URL de la source primaire (texte officiel, documentation ATIH, INSEE, SNDS…), ou, pour un savoir local non publié, l'équipe qui l'a communiqué et la date (AAAA-MM-JJ).
-    validations:
-      required: true
-  - type: dropdown
-    id: portee
-    attributes:
-      label: Portée
-      options:
-        - nationale
-        - locale (CHU de Brest)
     validations:
       required: true

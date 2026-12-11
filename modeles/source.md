@@ -6,8 +6,6 @@ auteurs: [{{auteur}}]
 relecteur: null
 date_relecture: null
 producteur: null
-portee: null
-etablissement: null
 acces: null
 frequence_maj: null
 delai_disponibilite: null
@@ -16,11 +14,11 @@ disponibilite: null
 # {{titre}}
 
 > [!WARNING]
-> À compléter : producteur, portee, acces, frequence_maj, delai_disponibilite, disponibilite
+> À compléter : producteur, acces, frequence_maj, delai_disponibilite, disponibilite
 
 ## Description
 
-<!-- Ce qu'est la base, qui la produit, ce qu'elle couvre, par quel canal d'accès elle est décrite ici. -->
+<!-- Ce qu'est la base, qui la produit au CHU, ce qu'elle couvre. -->
 
 ## Tables
 

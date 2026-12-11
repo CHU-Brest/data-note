@@ -10,8 +10,6 @@ source: sources/gam-chu-brest
 table: null
 nom: null
 type_donnee: null
-portee: local
-etablissement: chu-brest
 disponibilite: null
 ---
 # Enregistrement du décès dans la GAM
@@ -20,9 +18,6 @@ disponibilite: null
 > À compléter : table, nom, type_donnee, disponibilite
 
 ## Description
-
-> [!NOTE]
-> Spécifique au CHU de Brest.
 
 La [GAM du CHU de Brest](../../sources/gam-chu-brest.md) enregistre le décès d'un patient sous deux formes distinctes[^1] :
 
@@ -39,9 +34,6 @@ Les tables, les colonnes et la date associée à chacune de ces deux information
 
 ### Au CHU de Brest
 
-> [!NOTE]
-> Spécifique au CHU de Brest.
-
 1. **Décès au CHU.** Le soignant renseigne le décès dans le dossier patient informatisé, avec la date, l'heure et le service ; le décès est inscrit au registre des décès de l'établissement, et cette inscription signale le décès à la GAM[^1].
 2. **Contrôle par le DIM.** Le DIM valide les RUM et RSS, où le décès est codé en mode de sortie 9, et contrôle leur cohérence avec la GAM[^1].
 3. **Décès hors du CHU.** Le statut vital est mis à jour par un retour externe issu de l'INSEE[^1]. Le canal, la fréquence et la méthode de rapprochement de ce retour restent à documenter.
@@ -51,7 +43,7 @@ Les tables, les colonnes et la date associée à chacune de ces deux information
 
 - **Registre des décès.** Dans les établissements publics de santé, les décès sont inscrits sur un registre spécial, transmis dans les vingt-quatre heures au bureau d'état civil de la mairie (art. R. 1112-71 du code de la santé publique)[^4]. La déclaration d'enfant sans vie est aussi enregistrée sur ce registre des décès de l'établissement (art. R. 1112-72)[^5].
 - **Registre de suivi des corps.** C'est un registre distinct, prévu à l'article R. 1112-76-1 du même code : il mentionne les informations permettant le suivi du corps des personnes décédées et des enfants pouvant être déclarés sans vie à l'état civil[^2]. L'arrêté du 5 janvier 2007 en fixe le contenu minimal et la conservation[^2]. Ce contenu comprend la date de l'inscription sur le registre des décès des articles R. 1112-71 et R. 1112-72, et le registre est conservé cinquante ans[^2].
-- **PMSI MCO.** Le décès donne toujours lieu à la production d'un RUM : une admission est toujours prononcée, quel que soit le temps écoulé entre l'entrée du patient et son décès[^3]. Le mode de sortie est alors codé 9 « Décès » (« Le patient est décédé dans l'unité médicale »), et la date de sortie enregistrée dans le RUM est celle du décès, y compris si des prélèvements d'organes ou de tissus ont lieu à une date ultérieure[^3]. La règle a une exception, décrite dans la section « Qualité et pièges ». Voir [Mode de sortie du séjour MCO](../pmsi-mco-snds/mode-sortie.md).
+- **PMSI MCO.** Le décès donne toujours lieu à la production d'un RUM : une admission est toujours prononcée, quel que soit le temps écoulé entre l'entrée du patient et son décès[^3]. Le mode de sortie est alors codé 9 « Décès » (« Le patient est décédé dans l'unité médicale »), et la date de sortie enregistrée dans le RUM est celle du décès, y compris si des prélèvements d'organes ou de tissus ont lieu à une date ultérieure[^3]. La règle a une exception, décrite dans la section « Qualité et pièges ».
 
 ## Qualité et pièges
 

@@ -2,8 +2,8 @@
 # Ne pas déclarer markdown_extensions : on garde les défauts, et scripts/valider.py refuse la syntaxe non GFM courante.
 
 [project]
-site_name = "Data Note — connaissance sur la donnée de santé"
-site_description = "Fiches sur les variables de santé : sens, sources, circuits, qualité et pièges."
+site_name = "Data Note — données de santé du CHU de Brest"
+site_description = "Fiches sur les variables de santé du CHU de Brest : sens, sources, circuits, qualité et pièges."
 site_url = "https://chu-brest.github.io/data-note/"
 repo_url = "https://github.com/CHU-Brest/data-note"
 repo_name = "CHU-Brest/data-note"

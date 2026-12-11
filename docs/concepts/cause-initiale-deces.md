@@ -22,14 +22,12 @@ Le parcours du certificat jusqu'au CépiDc et au SNDS est décrit dans le [circu
 
 ## Sources disponibles
 
-| Variable | Source | Portée | Granularité | Délai | Exhaustivité | Disponibilité |
-|---|---|---|---|---|---|---|
-| [Cause initiale de décès (causes médicales de décès, SNDS)](../variables/cepidc-snds/cause-initiale.md) | Causes médicales de décès du CépiDc (via le SNDS) | national | une ligne par décès dans `KI_CCI_R`, code CIM-10 `DCD_CIM_COD` de 4 caractères au plus[^1] | 19 à 26 mois après la fin de l'année de décès pour les décès de 2021 à 2024 (décès de 2024 : septembre 2026)[^4] | décès survenus en France, métropole et DOM[^1] ; cause `R99` « Pas de certificat » quand le volet médical n'a pas été reçu (11 493 décès en 2024)[^5] | 2006 – en cours[^1] |
+Aucune variable du CHU de Brest n'est encore documentée pour ce concept : à compléter.
 
 ## Pièges
 
 > [!WARNING]
-> **`R99` signale une cause inconnue, pour deux raisons.** Ce code est attribué quand le CépiDc n'a pas reçu le volet médical, ou quand les informations du médecin ne permettent pas d'identifier une cause initiale[^1]. Les décès sans volet médical sont ajoutés à la base, avec une cause inconnue, lors de l'alignement sur l'état civil de l'INSEE[^3] : 11 493 décès de 2024 sont ainsi codés `R99` « Pas de certificat »[^5]. Les garder au dénominateur, ou les exclure explicitement, avant de calculer une part de décès par cause. La fiche [Cause initiale de décès (causes médicales de décès, SNDS)](../variables/cepidc-snds/cause-initiale.md) explique comment distinguer les deux situations.
+> **`R99` signale une cause inconnue, pour deux raisons.** Ce code est attribué quand le CépiDc n'a pas reçu le volet médical, ou quand les informations du médecin ne permettent pas d'identifier une cause initiale[^1]. Les décès sans volet médical sont ajoutés à la base, avec une cause inconnue, lors de l'alignement sur l'état civil de l'INSEE[^3] : 11 493 décès de 2024 sont ainsi codés `R99` « Pas de certificat »[^5]. Les garder au dénominateur, ou les exclure explicitement, avant de calculer une part de décès par cause.
 
 - **Causes imprécises.** En 2024, 4,8 % des décès ont une cause inconnue et 16,5 % une cause initiale insuffisamment précise, par exemple un arrêt respiratoire, la sénilité, une insuffisance cardiaque ou une septicémie sans point de départ précisé[^6].
 - **Pas le diagnostic principal du dernier séjour.** Dans le PMSI MCO, le diagnostic principal est le problème de santé qui a motivé l'admission dans l'unité médicale, déterminé à la sortie ; un problème de santé inexistant à l'admission et apparu au cours du séjour ne peut jamais être le diagnostic principal[^7]. Le diagnostic principal d'un séjour terminé par un décès n'est donc pas, par définition, la cause du décès : il en diffère, par exemple, quand une complication apparue pendant le séjour a provoqué le décès.

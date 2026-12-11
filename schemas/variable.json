@@ -79,20 +79,6 @@
         null
       ]
     },
-    "portee": {
-      "enum": [
-        "national",
-        "local",
-        null
-      ]
-    },
-    "etablissement": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-    },
     "disponibilite": {
       "type": [
         "object",
@@ -138,8 +124,6 @@
     "table",
     "nom",
     "type_donnee",
-    "portee",
-    "etablissement",
     "disponibilite"
   ],
   "additionalProperties": false,
@@ -189,11 +173,6 @@
               "type": "null"
             }
           },
-          "portee": {
-            "not": {
-              "type": "null"
-            }
-          },
           "disponibilite": {
             "type": "object",
             "properties": {
@@ -211,29 +190,6 @@
                 ]
               }
             }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "portee": {
-            "const": "local"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "etablissement": {
-            "type": "string"
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "etablissement": {
-            "type": "null"
           }
         }
       }
