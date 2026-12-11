@@ -47,7 +47,7 @@ Les tables sont nommées `T_MCOaaX`, où `aa` est l'année sur deux caractères 
 | `T_MCOaaA` | actes CCAM[^6] | une ligne par acte[^6] |
 | `T_MCOaaE` | établissements[^6] | une ligne par `ETA_NUM`[^8] |
 
-Un séjour est identifié par le couple `ETA_NUM` (numéro FINESS) + `RSA_NUM` (numéro du RSA) : c'est la clé de jointure de toutes ces tables, sauf `T_MCOaaE`, jointe sur `ETA_NUM` seul[^6]. `ETA_NUM` est le FINESS juridique pour les établissements ex-DG (avec des exceptions) et le FINESS géographique pour les établissements ex-OQN[^9]. `T_MCOaaC` est la seule table qui porte l'identifiant du patient ; `NIR_ANO_17` y est égal à `BEN_NIR_PSA`, ce qui relie les séjours aux soins de ville du même bénéficiaire[^8][^9].
+Un séjour est identifié par le couple `ETA_NUM` (numéro FINESS) + `RSA_NUM` (numéro du RSA) : c'est la clé de jointure de toutes ces tables, sauf `T_MCOaaE`, jointe sur `ETA_NUM` seul[^6]. `ETA_NUM` est le FINESS juridique pour les établissements ex-DG (avec des exceptions) et le FINESS géographique pour les établissements ex-OQN[^9]. `T_MCOaaC` est la seule table qui porte l'identifiant du patient ; `NIR_ANO_17` y est égal à `BEN_NIR_PSA`, ce qui relie les séjours aux soins de ville du même bénéficiaire[^8][^9]. Les pièges de cet identifiant sont décrits dans la fiche [Identifiant du séjour MCO](../variables/pmsi-mco-snds/identifiant-sejour.md).
 
 ## Repérer un décès
 
