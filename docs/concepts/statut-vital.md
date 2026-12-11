@@ -51,7 +51,7 @@ Le parcours de l'information, du constat du décès jusqu'à ces bases, est déc
 > Spécifique au CHU de Brest.
 
 - **GAM : deux informations distinctes.** La sortie administrative « décès » ne couvre que les décès survenus au CHU. Le statut vital du patient est mis à jour par un retour externe issu de l'INSEE[^9], dont le canal et la fréquence restent à documenter.
-- **EDS : une union de deux sources.** Le statut vital de l'EDS réunit les décès hospitaliers de la GAM et les décès hors établissement retrouvés par appariement au fichier INSEE[^9]. Un seul signal, juste ou erroné, suffit à classer un patient décédé ; un décès hors CHU non retrouvé par l'appariement laisse le patient « non décédé ».
+- **EDS : une union de deux sources.** Le statut vital de l'EDS réunit les décès hospitaliers de la GAM et les décès hors établissement retrouvés par appariement au fichier INSEE[^9]. Un seul signal, juste ou erroné, suffit à classer un patient décédé ; un décès hors CHU non retrouvé par l'appariement, ou frappé d'une opposition à la rediffusion (l'EDS respecte ces oppositions lors de la réintégration du fichier INSEE[^12]), laisse le patient « non décédé ».
 
 [^1]: Gérer des grands répertoires, INSEE. <https://www.insee.fr/fr/information/1303544> (consulté le 2026-12-11).
 [^2]: Répertoire national d'identification des personnes physiques (définition), INSEE. <https://www.insee.fr/fr/metadonnees/definition/c1602> (consulté le 2026-12-11).
@@ -66,3 +66,4 @@ Le parcours de l'information, du constat du décès jusqu'à ces bases, est déc
 [^11]: Documentation à l'attention des utilisateurs concernant l'intégration des causes médicales de décès dans le Système national des données de santé, version 8, communication du 8 septembre 2026, Cnam et CépiDc (Inserm). <https://gitlab.com/healthdatahub/applications-du-hdh/documentation-snds/-/raw/master/snds/files/CNAM_NEW/autres_composantes_snds/causes_medicales_de_deces/05.Documentation_utilisateurs_causes_de_d%C3%A9c%C3%A8s_dans_SNDS_V8_20260908.pdf> (consulté le 2026-12-11).
 [^12]: KI_CCI_R, Documentation collaborative du SNDS (Health Data Hub). <https://documentation-snds.health-data-hub.fr/tables/ki_cci_r/> (consulté le 2026-12-11).
 [^13]: Calendrier de publication, CépiDc (Inserm). <https://www.cepidc.inserm.fr/donnees-et-publications/calendrier-de-publication> (consulté le 2026-12-11).
+[^12]: basilefuchs, CHU de Brest, communication du 2026-12-11.

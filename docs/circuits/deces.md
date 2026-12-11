@@ -103,7 +103,7 @@ Les flèches en pointillé signalent un rapprochement entre deux sources (contr�
 - **Le fichier INSEE ne certifie pas le statut vital.** L'INSEE ne garantit pas que ses fichiers sont exempts d'omissions ou d'erreurs ; ils ne peuvent « en aucun cas être utilisés dans un but de certification du statut vital des personnes ». Les fichiers de 1970 à 1975 peuvent comporter des manques[^insee-fpd].
 - **Date d'enregistrement, pas date de décès.** Le contenu des fichiers repose sur la date d'enregistrement du décès par l'INSEE, et non sur la date de survenue. L'écart avec la date de décès tient au délai légal d'une semaine pour la transmission des bulletins, au délai postal et de saisie des bulletins papier, et aux jours fériés : le fichier d'un mois peut contenir des décès plus anciens, et un décès peut n'apparaître qu'un ou plusieurs mois plus tard[^insee-fpd].
 - **Aucune correction après diffusion.** Chaque décès est diffusé une seule fois, le mois suivant son enregistrement ; les corrections apportées ensuite au RNIPP n'y apparaissent pas[^insee-fpd].
-- **Oppositions à la rediffusion.** Les héritiers ou ayants droit peuvent s'opposer à la rediffusion des données d'un défunt (article 85 de la loi Informatique et libertés). Les rediffuseurs doivent exclure les décès figurant dans le fichier des oppositions centralisé par l'INSEE, identifiés par leur date, leur lieu et leur numéro d'acte ; cette obligation ne s'applique pas à l'INSEE, soumis à une obligation légale de diffusion[^insee-fpd]. Le filtrage des oppositions incombe donc au rediffuseur, pas à l'INSEE.
+- **Oppositions à la rediffusion.** Les héritiers ou ayants droit peuvent s'opposer à la rediffusion des données d'un défunt (article 85 de la loi Informatique et libertés). Les rediffuseurs doivent exclure les décès figurant dans le fichier des oppositions centralisé par l'INSEE, identifiés par leur date, leur lieu et leur numéro d'acte ; cette obligation ne s'applique pas à l'INSEE, soumis à une obligation légale de diffusion[^insee-fpd]. Le filtrage des oppositions incombe donc au rediffuseur, pas à l'INSEE. Au CHU de Brest, l'EDS respecte ces oppositions lorsqu'il réintègre le fichier : les décès inscrits au fichier des oppositions ne sont pas repris[^chu-oppositions].
 - **Appariement sur traits d'identité.** Le fichier ne contient pas de NIR : les seules informations diffusées sont le nom, les prénoms, le sexe, la date et le lieu de naissance, la date et le lieu de décès et le numéro d'acte[^insee-fpd]. Tout appariement à une autre source repose donc sur ces traits d'identité.
 - **CertDc n'est pas exhaustif, même à l'hôpital.** En 2024, 47 % de la mortalité nationale est certifiée par voie électronique, 70 % pour la mortalité hospitalière[^spf-sursaud] ; le bulletin régional de juin 2025 donne 48 à 49 % pour la France[^spf-certif]. Un décès hospitalier peut donc encore suivre le circuit papier et ses délais.
 - **Délai des causes de décès dans le SNDS.** Les décès de 2023 ont été mis à disposition le 31 juillet 2025, ceux de 2024 le 8 septembre 2026[^cnam-v8].
@@ -115,7 +115,6 @@ Les flèches en pointillé signalent un rapprochement entre deux sources (contr�
 > À vérifier :
 >
 > - le canal par lequel la GAM reçoit le « retour externe » de l'INSEE (flèche en pointillé du schéma) ;
-> - l'application, par l'EDS, du fichier des oppositions à la rediffusion ;
 > - l'existence d'une version agrégée du fichier des personnes décédées sur data.gouv.fr, ses formats et sa prise en compte des oppositions ;
 > - la date de mise en ligne du fichier des personnes décédées en open data.
 
@@ -144,3 +143,4 @@ Les flèches en pointillé signalent un rapprochement entre deux sources (contr�
 [^insee-recueil]: Recueil des données d'état civil, INSEE. <https://www.insee.fr/fr/information/1303477> (consulté le 2026-12-11).
 [^spf-sursaud]: Mortalité, Surveillance syndromique SurSaUD, Santé publique France. <https://www.santepubliquefrance.fr/surveillance-syndromique-sursaud-R/mortalite> (consulté le 2026-12-11).
 [^insee-fpd]: Fichiers des personnes décédées depuis 1970, INSEE. <https://www.insee.fr/fr/information/4190491> (consulté le 2026-12-11).
+[^chu-oppositions]: basilefuchs, CHU de Brest, communication du 2026-12-11.
