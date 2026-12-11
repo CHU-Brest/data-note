@@ -31,7 +31,7 @@ La variable est **multivaluée** : la table compte une ligne par décès (`DCD_I
 | `CER_LIG_NUM` | numéro de ligne du certificat, de 1 à 6 | num(1) |
 | `ECD_CAU_RNG` | rang de la cause dans la ligne, jusqu'à 40 | num(3) |
 
-Source : documentation utilisateurs de la Cnam[^2]. Le format du code est celui de la cause initiale : voir [Cause initiale de décès](cause-initiale.md).
+Source : documentation utilisateurs de la Cnam[^2]. La documentation commune CépiDc-SNDS donne aussi des valeurs de 1 à 40 pour `ECD_CAU_RNG` dans sa liste des variables, mais indique dans sa présentation de la table qu'aucune limite n'est définie pour le rang[^9]. Le format du code est celui de la cause initiale : voir [Cause initiale de décès](cause-initiale.md).
 
 **Lignes du certificat** : les lignes 1 à 5 portent les maladies ou affections qui ont directement provoqué le décès ; la ligne 6 porte les états morbides qui ont contribué au décès. Les lignes 1 à 5 ne sont pas toutes remplies : un décès peut avoir les lignes 1 et 6, ou 1, 2 et 6, ou aucune ligne 6[^2]. Si plusieurs diagnostics figurent sur une même ligne, le rang les distingue[^1].
 

@@ -20,7 +20,7 @@ disponibilite: {debut: 2009, fin: en_cours}
 
 `EXE_SOI_DTF` est la date de sortie du séjour, dans la table de chaînage `T_MCOaaC`[^1]. Cette table compte une ligne par patient et par séjour et porte l'identifiant pseudonymisé du patient `NIR_ANO_17`[^2] ; elle se joint à la table des séjours `T_MCOaaB` sur `ETA_NUM` + `RSA_NUM`[^3].
 
-Quand le séjour se termine par un décès (`SOR_MOD` égal à `9` dans `T_MCOaaB`, voir [Mode de sortie du séjour MCO](mode-sortie.md)), la date de sortie est la date du décès. En cas de décès, la date de sortie enregistrée dans le RUM est celle du décès, y compris si des prélèvements d'organes ou de tissus, ou une autopsie médicale, ont lieu à une date ultérieure[^4]. La documentation du SNDS date ainsi les décès du PMSI MCO par la date de sortie des séjours dont le mode de sortie vaut `9`[^5].
+Quand le séjour se termine par un décès (`SOR_MOD` égal à `9` dans `T_MCOaaB`, voir [Mode de sortie du séjour MCO](mode-sortie.md)), la date de sortie enregistrée dans le RUM est celle du décès, y compris si des prélèvements d'organes ou de tissus, ou une autopsie médicale, ont lieu à une date ultérieure[^4]. La documentation du SNDS date ainsi les décès du PMSI MCO par la date de sortie des séjours dont le mode de sortie vaut `9`[^5].
 
 > [!WARNING]
 > **La date au jour près n'est pas dans la table des séjours.** `T_MCOaaB` ne contient que le mois (`SOR_MOI`) et l'année (`SOR_ANN`) de sortie et la durée du séjour (`SEJ_NBJ`)[^6]. Pour dater un décès au jour près, il faut joindre `T_MCOaaC`.
@@ -45,14 +45,14 @@ La date de sortie (jour, mois, année) est saisie dans chaque RUM ; la date de s
 ## Qualité et pièges
 
 > [!WARNING]
-> **Une date de décès seulement pour les décès survenus pendant un séjour MCO.** `EXE_SOI_DTF` ne date un décès que si le séjour se termine par le mode de sortie `9`, c'est-à-dire si le patient est décédé dans l'unité médicale[^4]. Les décès survenus hors d'un séjour MCO (domicile, établissement médico-social, voie publique, séjour SMR, HAD ou psychiatrique) n'ont pas de date dans cette source[^5].
+> **Une date de décès seulement pour les décès survenus pendant un séjour MCO.** `EXE_SOI_DTF` ne date un décès que si le séjour se termine par le mode de sortie `9`, c'est-à-dire si le patient est décédé dans l'unité médicale ; le recueil ne porte que sur les patients pris en charge en hospitalisation[^4]. Les décès sans hospitalisation (domicile, établissement médico-social, voie publique) n'ont donc pas de date dans cette source ; ceux survenus au cours d'un séjour SMR (ex-SSR), HAD ou psychiatrique relèvent des autres champs du PMSI[^5].
 
 - **Ne pas dater un décès avec `T_MCOaaB` seule** : mois et année de sortie seulement[^6].
 - **Deux variables « date de sortie »** : `EXE_SOI_DTF` (type date) et `SOR_DAT` (chaîne de caractères) portent le même libellé[^7]. La documentation consultée ne précise pas si elles peuvent différer : vérifier leur concordance avant usage.
 - **Avant 2009** : le schéma de `T_MCOaaC` ne comporte pas de date de sortie au jour près, seulement l'année et le mois[^7].
 - **Année de la table** : la table d'une année ne contient que les séjours terminés cette année-là[^9], et le changement d'année civile ne clôt pas un séjour[^4]. Un décès de l'année N se trouve donc dans les tables de l'année N, même si le séjour a commencé en N-1.
 - **Prélèvements d'organes après le décès** : la date de sortie reste celle du décès ; les forfaits des prélèvements réalisés les jours suivants sont enregistrés dans le recueil FICHCOMP du séjour achevé le jour du décès[^4].
-- **Chaînage** : pour une analyse au niveau du patient, tous les codes retour de `T_MCOaaC` doivent valoir 0[^8], dont `DAT_RET`, contrôle de la date de référence (date d'entrée)[^1].
+- **Chaînage** : pour une analyse au niveau du patient, tous les codes retour de `T_MCOaaC` doivent valoir 0[^8], dont `DAT_RET`, contrôle de la date de référence (date d'entrée)[^1]. Les filtres de nettoyage de la documentation du SNDS excluent aussi, comme clés de chaînage incorrectes, des valeurs de `NIR_ANO_17` formées de `x` ou de `X`[^2].
 - **Codes de sortie erronés et divergences** : des codes de sortie `9` peuvent être attribués par erreur, et les séjours PMSI n'alimentent pas le référentiel des bénéficiaires ; la date de décès d'une même personne peut donc différer, ou manquer, selon les tables. La documentation du SNDS conseille de recenser toutes les dates, puis de retenir la plus récente ou d'appliquer une priorité entre sources[^5].
 - **Données infra-annuelles** : non définitives, et `RSA_NUM` est régénéré à chaque lot[^10] ; joindre `T_MCOaaC` et `T_MCOaaB` d'un même lot.
 

@@ -10,14 +10,14 @@ portee: national
 etablissement: null
 acces: "Accès permanent réglementaire ou accès sur projet (Health Data Hub, CESREES, CNIL)"
 frequence_maj: annuelle
-delai_disponibilite: "Base annuelle de l'année N : été N+1 ; lots infra-annuels provisoires : environ 2 à 3 mois après le mois de sortie"
+delai_disponibilite: "Base annuelle de l'année N : autour de l'été N+1 ; lots infra-annuels provisoires en cours d'année (séjours terminés jusqu'en septembre 2026 en ligne le 7 décembre 2026)"
 disponibilite: {debut: 2006, fin: en_cours}
 ---
 # PMSI MCO (via le SNDS)
 
 ## Description
 
-Le programme de médicalisation des systèmes d'information (PMSI) a été créé en 1983 et rendu obligatoire pour tous les établissements de santé en 1991. Il portait d'abord sur le seul champ MCO (médecine, chirurgie, obstétrique et odontologie), avant l'ajout des champs SSR, HAD et psychiatrie[^1].
+Le programme de médicalisation des systèmes d'information (PMSI) a été créé en 1983 et rendu obligatoire pour tous les établissements de santé en 1991. Il portait d'abord sur le seul champ MCO (médecine, chirurgie, obstétrique et odontologie[^2]), avant l'ajout des champs SSR, HAD et psychiatrie[^1].
 
 Le recueil MCO couvre l'hospitalisation à temps complet et à temps partiel des établissements de santé publics et privés[^2]. Pour chaque séjour, l'établissement produit un résumé d'unité médicale (RUM) par unité médicale fréquentée ; la suite ordonnée de ces RUM forme le résumé de sortie standardisé (RSS)[^2]. Le RSS est transformé en résumé de sortie anonyme (RSA), enregistrement unique par séjour, par le logiciel DRUIDES de l'ATIH, sous le contrôle du médecin responsable de l'information médicale[^2].
 
@@ -54,19 +54,19 @@ Un séjour est identifié par le couple `ETA_NUM` (numéro FINESS) + `RSA_NUM` (
 Le PMSI MCO signale un décès par le mode de sortie du séjour ([Mode de sortie du séjour MCO](../variables/pmsi-mco-snds/mode-sortie.md)) et en donne la date par la date de sortie ([Date de sortie du séjour MCO](../variables/pmsi-mco-snds/date-sortie.md)).
 
 > [!WARNING]
-> Seuls les décès survenus au cours d'un séjour MCO sont captés : le mode de sortie « décès » signifie que le patient est décédé dans l'unité médicale[^2]. Un décès à domicile, en établissement médico-social ou sur la voie publique n'y figure pas ; un décès au cours d'un séjour SMR, HAD ou psychiatrique relève des autres champs du PMSI[^11]. Les séjours PMSI n'alimentent pas le référentiel des bénéficiaires du SNDS[^11].
+> Seuls les décès survenus au cours d'un séjour MCO sont captés : le recueil porte sur les patients pris en charge en hospitalisation, et le mode de sortie « décès » signifie que le patient est décédé dans l'unité médicale[^2]. Un décès sans hospitalisation (domicile, établissement médico-social, voie publique) n'y figure donc pas ; un décès au cours d'un séjour SMR (ex-SSR), HAD ou psychiatrique relève des autres champs du PMSI[^11]. Les séjours PMSI n'alimentent pas le référentiel des bénéficiaires du SNDS[^11].
 
 ## Accès
 
-- **Accès permanent** : certains organismes chargés d'une mission de service public, listés par décret, ont un accès permanent sur un périmètre défini (niveau d'agrégation, historique)[^12]. Selon la documentation du SNDS, le décret n° 2021-848 du 29 juin 2021 a élargi ces accès permanents aux établissements publics de recherche, dont les CHU[^4].
+- **Accès permanent** : certains organismes chargés d'une mission de service public, listés par décret, ont un accès permanent sur un périmètre défini (niveau d'agrégation, historique)[^12]. Selon la documentation du SNDS, le décret n° 2021-848 du 29 juin 2021 a élargi ces accès permanents aux établissements publics de recherche, « comme l'INSERM, le CNRS ou les CHU »[^4].
 - **Accès sur projet** : le responsable de traitement dépose une demande auprès du Health Data Hub ; le CESREES rend un avis, la CNIL autorise, puis, après signature d'une convention, les données sont mises à disposition dans un espace projet (délai indicatif : 2 mois)[^12]. Les méthodologies de référence permettent, dans certains cas, de se passer de l'autorisation de la CNIL et de l'avis du CESREES[^12].
 - Sur le portail de la Cnam, les tables du PMSI sont dans la bibliothèque ORAVUE (SAS Enterprise Guide), selon les profils d'accès[^13].
 
 ## Délais
 
-- **Établissements** : le recueil mensuel cumulé est transmis à l'ATIH le mois M, validé par l'établissement à M+1 et par l'ARS à M+1,5[^3]. Les établissements ont jusqu'à fin janvier N+1 pour transmettre l'activité complète de l'année N[^14].
+- **Établissements** : pour les établissements publics ou assimilés, le recueil mensuel cumulé est transmis à l'ATIH le mois M, validé par l'établissement à M+1 et par l'ARS à M+1,5[^3]. Les établissements ont jusqu'à fin janvier N+1 pour transmettre l'activité complète de l'année N[^14].
 - **Base annuelle** : les tables de l'année N sont scellées par l'ATIH en avril N+1 et mises à disposition dans le SNDS autour de l'été N+1[^14]. Exemple : le PMSI annuel 2025 est restitué dans le SNDS depuis le 7 juillet 2026[^13].
-- **Base infra-annuelle** : copie de la base nationale à la date de chargement, non exhaustive et non définitive ; en MCO, seuls les séjours terminés sont transmis ; chaque lot annule et remplace le précédent[^15]. Exemple : le lot 6 de 2026, qui contient les séjours jusqu'en septembre 2026, est en ligne depuis le 7 décembre 2026[^7]. L'ATIH ne recommande pas l'usage de ces données, faute d'exhaustivité et de contrôle[^14].
+- **Base infra-annuelle** : copie de la base nationale à la date de chargement, non exhaustive et non définitive ; en MCO, seuls les séjours terminés sont transmis ; chaque lot annule et remplace le précédent[^15]. Exemples pour 2026 : les lots 1 et 2 (séjours jusqu'en avril et mai 2026) sont annoncés par un communiqué du 18 août 2026[^15] ; le lot 6, qui contient les séjours jusqu'en septembre 2026, est en ligne depuis le 7 décembre 2026[^7]. L'ATIH ne recommande pas l'usage de ces données, faute d'exhaustivité et de contrôle[^14].
 
 > [!WARNING]
 > Dans la base infra-annuelle, `RSA_NUM` est régénéré à chaque lot : un même séjour change d'identifiant d'un lot à l'autre. La Cnam conseille de travailler sur le dernier lot chargé[^15].

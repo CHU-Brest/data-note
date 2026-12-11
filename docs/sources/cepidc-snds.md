@@ -8,7 +8,7 @@ date_relecture: null
 producteur: "CépiDc (Inserm), en collaboration avec l'Insee ; restitué dans le SNDS par la Cnam"
 portee: national
 etablissement: null
-acces: "Accès permanent réglementaire (portail SNDS, bibliothèque ORAVUE, selon le profil) ou accès sur projet (Health Data Hub, CESREES, CNIL)"
+acces: "Accès permanent (portail SNDS, bibliothèque ORAVUE, selon le profil) ou accès sur projet (Health Data Hub, CESREES, CNIL)"
 frequence_maj: annuelle
 delai_disponibilite: "Base annuelle de l'année de décès N : 19 à 26 mois après la fin de l'année N selon les années récentes (décès 2024 : septembre 2026)"
 disponibilite: {debut: 2006, fin: en_cours}
@@ -35,11 +35,11 @@ flowchart LR
   cert["Certificat de décès"] -->|"volet médical papier"| ars["Mairie puis ARS, prestataire de saisie"]
   cert -->|"volet médical CertDc"| cepidc["CépiDc, Inserm : codage CIM-10, cause initiale"]
   ars --> cepidc
-  cert -->|"volet administratif"| mairie["Mairie : acte de décès"]
+  cert -->|"volet administratif"| mairie["Mairie de la commune de décès"]
   mairie -->|"bulletin 7 bis"| insee["Insee : RNIPP"]
   insee <-->|"synchronisation"| cepidc
-  cepidc -->|"base annuelle consolidée"| cnam["Cnam : pseudonymisation, appariement indirect à IR_BEN_R"]
-  cnam --> snds["SNDS : KI_CCI_R, KI_ECD_R"]
+  cepidc -->|"base annuelle consolidée"| cnam["Cnam : seconde pseudonymisation"]
+  cnam -->|"appariement indirect à IR_BEN_R"| snds["SNDS : KI_CCI_R, KI_ECD_R"]
 ```
 
 ## Tables
@@ -49,7 +49,7 @@ flowchart LR
 | `KI_CCI_R` | circonstances et cause initiale du décès : date, département et commune de décès, département et commune de résidence, sexe, année et mois de naissance, lieu du décès, informations du certificat adulte ou néonatal, variables techniques (support, version et type de certificat, méthode de codage, score de confiance)[^8][^2] | une ligne par décès (`DCD_IDT_ENC`)[^2] |
 | `KI_ECD_R` | ensemble des causes mentionnées dans la section « Cause du décès » du certificat, codées en CIM-10[^9] | une ligne par décès, numéro de ligne du certificat et rang de la cause (`DCD_IDT_ENC` + `CER_LIG_NUM` + `ECD_CAU_RNG`)[^2] |
 
-- Les tables ne sont pas déclinées par année, contrairement au PMSI : `KI_CCI_R` comporte, pour chaque année de décès (`FLX_PER_ANN`) dont le codage par le CépiDc est finalisé, une ligne par décès survenu en France[^8].
+- Les tables regroupent toutes les années : `KI_CCI_R` comporte, pour chaque année de décès (`FLX_PER_ANN`) dont le codage par le CépiDc est finalisé, une ligne par décès survenu en France[^8]. Les tables du PMSI annuel, elles, portent le millésime dans leur nom (`T_MCOAAx`, `AA` étant l'année)[^2].
 - Tout identifiant `DCD_IDT_ENC` de l'une des deux tables se retrouve dans l'autre[^2].
 - Les tables de valeurs sont dans la bibliothèque ORAVAL ; celles propres aux causes de décès commencent par `DS`[^2].
 - Variables documentées : [Date de décès](../variables/cepidc-snds/date-deces.md), [Commune de décès](../variables/cepidc-snds/lieu-deces.md), [Cause initiale de décès](../variables/cepidc-snds/cause-initiale.md), [Causes de décès mentionnées sur le certificat](../variables/cepidc-snds/causes-mentionnees.md).

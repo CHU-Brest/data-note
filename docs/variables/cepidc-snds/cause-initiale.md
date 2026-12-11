@@ -24,9 +24,9 @@ C'est le CépiDc, et non le médecin certificateur, qui détermine la cause init
 
 ## Valeurs
 
-- **Format** : chaîne de 4 caractères au plus (car(4))[^1]. Dans la table de valeurs `IR_CIM_V`, les codes s'écrivent sans point, sur 3 ou 4 caractères (par exemple `I21` et `I219`)[^2].
+- **Format** : chaîne de 4 caractères au plus (car(4))[^1]. Dans la table de valeurs `IR_CIM_V`, les codes s'écrivent sans point (par exemple `I21` et `I219`)[^2].
 - **Libellés** : les trois premiers caractères donnent la catégorie, à rapprocher de `CAT_CIM_COD` dans `IR_CCI_V` ; le code complet se rapproche de `CIM_COD` dans `IR_CIM_V`, ou de la table `MS_CIM_V` des diagnostics du PMSI[^1].
-- **`R99`** : pathologie inconnue, notamment quand le CépiDc n'a pas reçu le volet médical ou que les informations du médecin ne permettent pas d'identifier une cause initiale[^1].
+- **`R99`** : pathologie inconnue, notamment quand le CépiDc n'a pas reçu le volet médical ou que les informations du médecin ne permettent pas d'identifier une cause initiale[^1]. La documentation de la Cnam indique que `R99` ne figure ni dans `IR_CIM_V` ni dans `MS_CIM_V`[^1] ; la table `IR_CIM_V` publiée dans le schéma formel du SNDS le contient pourtant, avec le libellé « Autres causes de mortalité mal définies et non précisées »[^2]. Dans les deux cas, le libellé ne dit pas si le volet médical a été reçu.
 
 Variables associées dans `KI_CCI_R` :
 
@@ -41,7 +41,7 @@ Variables associées dans `KI_CCI_R` :
 ## Alimentation
 
 - Le médecin rédige librement les causes du décès sur le volet médical, sans pré-remplissage, selon une recommandation de l'OMS[^6].
-- Le CépiDc code en CIM-10 toutes les causes mentionnées, puis applique les règles du volume 2 de la CIM pour déterminer la cause initiale ; ces règles peuvent corriger des erreurs ou incohérences de la chaîne causale déclarée. Le système expert Iris et son moteur MUSE réalisent ces deux étapes en tenant compte des circonstances du décès, de l'âge et du sexe ; des codeurs nosologistes codent les cas complexes ; des réseaux de neurones profonds prédisent une partie des certificats[^6].
+- Le CépiDc code en CIM-10 toutes les causes mentionnées, puis applique les règles du volume 2 de la CIM pour déterminer la cause initiale ; ces règles peuvent corriger des erreurs ou incohérences de la chaîne causale déclarée. Le système expert Iris réalise ces deux étapes ; la seconde, avec son moteur MUSE, tient aussi compte des circonstances du décès, de l'âge et du sexe. Des codeurs nosologistes codent les cas complexes et des réseaux de neurones profonds prédisent une partie des certificats[^6].
 - Pour les décès de 2024, 63,8 % des cas ont été codés automatiquement par Iris/MUSE, 20,8 % par apprentissage profond et 15,4 % manuellement[^4].
 - Un volet médical complémentaire (depuis 2018, électronique uniquement) remplace le premier volet s'il est plus complet ; si les deux se contredisent, seul le complémentaire est retenu[^1].
 - Le circuit jusqu'au SNDS est décrit dans la fiche [Causes médicales de décès du CépiDc (via le SNDS)](../../sources/cepidc-snds.md).
@@ -49,11 +49,11 @@ Variables associées dans `KI_CCI_R` :
 ## Qualité et pièges
 
 > [!WARNING]
-> **`R99` mélange deux situations.** Quand `CER_PRD_TYP` est vide, le CépiDc n'a pas reçu le volet médical et la cause est codée `R99` « Pas de certificat » : 13 980 décès en 2022, 12 850 en 2023, 11 493 en 2024[^7][^5][^4]. Mais `R99` est aussi attribué quand les informations du médecin ne permettent pas d'identifier une cause initiale[^1]. Ne pas exclure ou interpréter les `R99` sans regarder `CER_PRD_TYP`.
+> **`R99` mélange deux situations.** Quand `CER_PRD_TYP` est vide, le CépiDc n'a pas reçu le volet médical et la cause est codée `R99` « Pas de certificat » : 13 980 décès en 2022, 12 850 en 2023, 11 493 en 2024[^7][^5][^4]. Mais `R99` est aussi attribué quand les informations du médecin ne permettent pas d'identifier une cause initiale[^1]. Ne pas exclure ou interpréter les `R99` sans regarder `CER_PRD_TYP`. Cette distinction n'est possible qu'à partir des décès de 2018, hors 2020, car `CER_PRD_TYP` n'est pas renseigné pour les autres années[^1].
 
 - **Méthode de codage variable selon l'année** : une partie des causes est prédite par IA pour 2018, 2019 et depuis 2021 ; `CER_PRD_TYP` est renseigné à partir de 2018, sauf pour 2020[^1]. `CER_PRD_TYP` et `PRD_SCR_COF` permettent d'isoler les causes prédites par IA et leur niveau de confiance[^4].
 - **Pas forcément l'une des causes écrites** : la cause initiale de `KI_CCI_R` ne correspond pas systématiquement à l'une des causes de `KI_ECD_R` ; elle résulte parfois d'une combinaison de causes[^1].
-- **Pas la première ligne du certificat** : la cause initiale résulte de l'application des règles de la CIM à la chaîne causale déclarée, et non d'une simple lecture du certificat[^6].
+- **Pas une simple lecture du certificat** : la cause initiale résulte de l'application des règles de la CIM à la chaîne causale déclarée, et non d'une simple lecture du certificat[^6].
 - **Certificat néonatal mal choisi** : sur papier, un médecin peut remplir un certificat néonatal pour un adulte, ou l'inverse ; vérifier l'âge du défunt en plus de `TYP_CER_COD`[^1].
 - **Profils d'accès** : `DCD_CIM_COD` n'est pas restituée sous les profils limités à la commune de résidence, qui n'autorisent pas l'accès aux données médicales[^8].
 - **Appariement partiel** : seuls les décès appariés (`DCD_IDT_TOP` = 1, 87,07 % des décès de 2024) se relient aux soins ; pour des statistiques de causes en population générale, utiliser tous les décès, appariés ou non[^1].

@@ -34,11 +34,11 @@ Dans le circuit du décès au CHU, la GAM est à la croisée de plusieurs flux[^
 
 Le circuit complet est décrit dans la fiche [Circuit de l'information sur le décès](../circuits/deces.md).
 
-Hors spécificité locale, le PMSI MCO s'appuie sur l'enregistrement administratif des séjours : c'est l'enregistrement administratif d'une admission dans une unité médicale d'hospitalisation de MCO qui déclenche la production d'un RUM, et le numéro administratif de séjour (NAS) est habituellement attribué par les services administratifs de l'établissement[^2].
+Hors spécificité locale, le PMSI MCO s'appuie sur l'enregistrement administratif des séjours. Sauf pour les séjours particuliers listés par le guide méthodologique (dont le nouveau-né, l'enfant né sans vie et le sujet décédé admis en vue de prélèvements d'organes), une activité qui n'a pas fait l'objet de l'enregistrement administratif d'une admission dans une unité médicale d'hospitalisation de MCO ne donne pas lieu à un RUM[^2]. Le numéro administratif de séjour (NAS) est habituellement attribué par les services administratifs de l'établissement, et c'est lui qui relie le fichier VID-HOSP, produit par ces mêmes services, aux autres recueils du séjour[^2].
 
 ## Repérer un décès
 
-Le décès enregistré dans la GAM est décrit dans la fiche [Enregistrement du décès dans la GAM](../variables/gam-chu-brest/deces.md). Au niveau national, un décès survenu au cours d'un séjour MCO se repère par le [mode de sortie du séjour MCO](../variables/pmsi-mco-snds/mode-sortie.md) du [PMSI MCO (via le SNDS)](pmsi-mco-snds.md), dont le code 9 signifie que le patient est décédé dans l'unité médicale[^2], et un décès survenu hors de l'hôpital par le [Fichier des personnes décédées (INSEE)](insee-fichier-deces.md).
+Le décès enregistré dans la GAM est décrit dans la fiche [Enregistrement du décès dans la GAM](../variables/gam-chu-brest/deces.md). Au niveau national, un décès survenu au cours d'un séjour MCO se repère par le [mode de sortie du séjour MCO](../variables/pmsi-mco-snds/mode-sortie.md) du [PMSI MCO (via le SNDS)](pmsi-mco-snds.md), dont le code 9 signifie que le patient est décédé dans l'unité médicale[^2], et un décès survenu hors de l'hôpital par le [Fichier des personnes décédées (INSEE)](insee-fichier-deces.md), établi par l'INSEE à partir des informations reçues des communes et qui inclut les décès survenus à l'étranger[^3].
 
 ## Tables
 
@@ -58,3 +58,4 @@ Non documentées : tables et colonnes portant la sortie administrative « décè
 
 [^1]: Schéma « Circuit de l'information décès à l'hôpital », CHU de Brest, communication du 2026-12-11.
 [^2]: Guide méthodologique de production des informations relatives à l'activité médicale et à sa facturation en médecine, chirurgie, obstétrique et odontologie, 2026 (version publiée au BO), ATIH. <https://www.atih.sante.fr/sites/default/files/content/documents/Guide%20m%C3%A9thodo%20MCO_2026_BO_170426.pdf> (consulté le 2026-12-11).
+[^3]: Fichiers des personnes décédées depuis 1970, INSEE. <https://www.insee.fr/fr/information/4190491> (consulté le 2026-12-11).
