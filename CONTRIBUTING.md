@@ -55,7 +55,7 @@ La fiche est créée en `brouillon`, avec un titre provisoire (le nom), des cham
   ```
 
   Retirez l'alerte quand plus rien n'est inconnu.
-- `null` a un sens normal dans un seul cas : `relecteur` et `date_relecture` avant relecture.
+- `null` a un sens normal dans un seul cas : `relecteur` et `date_relecture` avant relecture. De même, `concepts_lies: []` signifie qu'aucun concept n'est lié.
 - `disponibilite` : années civiles entières, bornes incluses ; `fin: en_cours` si la source est toujours alimentée.
 - Le détail des champs autorisés est dans [`schemas/`](https://github.com/CHU-Brest/data-note/tree/main/schemas).
 

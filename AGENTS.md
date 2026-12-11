@@ -20,7 +20,7 @@ Repo public de connaissance sur les données de santé du CHU de Brest. L'unité
 ## Lire
 
 - Variables d'un concept : les fiches de `docs/variables/` dont le champ `concepts` contient l'identifiant du concept (ex. `concepts/date-deces`), ou le tableau `## Sources disponibles` du concept.
-- `null` ou `[]` = inconnu, à compléter (sauf `relecteur`/`date_relecture` avant relecture). Ne le traitez jamais comme une valeur.
+- `null` ou `[]` = inconnu, à compléter (sauf `relecteur`/`date_relecture` avant relecture, et `concepts_lies: []` = aucun concept lié). Ne le traitez jamais comme une valeur.
 - `disponibilite` : années civiles, bornes incluses, `fin: en_cours` = toujours alimentée.
 - Le statut dit le niveau de confiance : `brouillon` < `relu` < `valide`.
 

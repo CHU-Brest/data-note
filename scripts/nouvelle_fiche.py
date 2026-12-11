@@ -23,6 +23,8 @@ def creer(racine, type_fiche, nom, auteur, source=None):
     if type_fiche == "variable":
         if not source:
             raise ValueError("--source est obligatoire pour une variable")
+        if not MOTIF_NOM.match(source):
+            raise ValueError(f"source « {source} » invalide : nom de fichier de la source, sans dossier ni extension")
         fiche_source = racine / "sources" / f"{source}.md"
         if not fiche_source.is_file():
             raise ValueError(f"source inexistante : {fiche_source.relative_to(racine)}")

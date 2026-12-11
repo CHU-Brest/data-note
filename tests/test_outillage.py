@@ -132,9 +132,10 @@ def test_nouvelle_fiche_passe_la_validation(racine, args):
     ["concept", "index", "--auteur", "auteur-a"],
     ["concept", "nouveau", "--auteur", "@auteur"],
     ["variable", "nouvelle", "--auteur", "auteur-a", "--source", "inexistante"],
+    ["variable", "nouvelle", "--auteur", "auteur-a", "--source", "../concepts/concept-a"],
     ["variable", "nouvelle", "--auteur", "auteur-a"],
     ["concept", "concept-a", "--auteur", "auteur-a"],
-], ids=["nom-non-conforme", "nom-index", "handle-invalide", "source-inexistante", "source-manquante", "ecrasement"])
+], ids=["nom-non-conforme", "nom-index", "handle-invalide", "source-inexistante", "source-hors-dossier", "source-manquante", "ecrasement"])
 def test_nouvelle_fiche_refuse(racine, args):
     resultat = lancer("nouvelle_fiche.py", *args, "--racine", racine)
     assert resultat.returncode != 0

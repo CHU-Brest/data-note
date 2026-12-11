@@ -43,7 +43,7 @@ Le parcours de l'information, du constat du décès jusqu'à ces bases, est déc
 - **Dates partielles.** Dans le fichier INSEE, un mois ou un jour inconnu vaut `00`, une année inconnue `0000`[^1]. Les traiter avant toute conversion en type date.
 - **Décès à l'étranger.** Le fichier INSEE les inclut[^8] ; `KI_CCI_R` ne compte que les décès survenus en France[^12].
 - **Causes médicales de décès : délai et accès.** Les décès de 2024 ont été mis à disposition du SNDS en septembre 2026[^10]. Selon le profil d'accès, la date précise du décès n'est pas restituée ; `BEN_DCD_AME` fournit l'année et le mois du décès quel que soit le profil[^9].
-- **Référentiel : le 1er janvier 1600 n'est pas une date.** C'est la valeur forcée quand le régime ne transmet pas la date de décès au SNDS[^9]. La traiter comme une valeur manquante.
+- **Référentiel des bénéficiaires `IR_BEN_R` : le 1er janvier 1600 n'est pas une date.** C'est la valeur forcée quand le régime ne transmet pas la date de décès au SNDS[^9]. La traiter comme une valeur manquante.
 - **Même nom, plusieurs circuits.** `BEN_DCD_DTE` existe dans la table des prestations `ER_PRS_F`, dans le référentiel `IR_BEN_R`[^2] et dans `KI_CCI_R`[^9]. Leur alimentation diffère : flux de remboursement pour `ER_PRS_F`, `ER_PRS_F` et base de données opérante pour `IR_BEN_R`, alignement sur l'INSEE pour `KI_CCI_R`[^2]. Préciser la table d'origine de chaque date.
 
 ### Au CHU de Brest
